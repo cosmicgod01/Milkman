@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DoodhKhata" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f766e'/%3E%3Cpath d='M46 22h36M50 22v14l-8 14v50a10 10 0 0 0 10 10h24a10 10 0 0 0 10-10V50l-8-14V22' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 74c14-8 30 8 44 0' fill='none' stroke='%2399f6e4' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f766e'/%3E%3Cpath d='M46 22h36M50 22v14l-8 14v50a10 10 0 0 0 10 10h24a10 10 0 0 0 10-10V50l-8-14V22' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 74c14-8 30 8 44 0' fill='none' stroke='%2399f6e4' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22DoodhKhata%20Dairy%20Ledger%22%2C%22short_name%22%3A%22DoodhKhata%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f6f5%22%2C%22theme_color%22%3A%22%230f766e%22%7D" />
+  <title>DoodhKhata — Mobile Dairy Finance, Voice &amp; Khata</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+      --bg: #f3f6f5;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --info: #2563eb;
+      --info-bg: #dbeafe;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: calc(var(--nav-height) + 28px);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn.active-pill {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .icon-btn:active, .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn.active-pill:hover {
+      background: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 13px 13px 24px;
+      flex: 1;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Home Screen Widget Banner */
+    .widget-panel {
+      display: none;
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+    }
+
+    .widget-panel.open { display: block; }
+
+    .widget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .widget-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .widget-tile {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .widget-tile span {
+      display: block;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 3px;
+    }
+
+    .widget-tile strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .widget-voice-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .widget-voice-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    /* Date Bar */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .date-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .date-input {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      max-width: 144px;
+    }
+
+    .today-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-light);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Summary Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stat-value.green, .green { color: var(--success); }
+    .stat-value.red, .red { color: var(--danger); }
+    .stat-value.amber, .amber { color: var(--warning); }
+    .stat-value.teal, .teal { color: var(--primary); }
+
+    /* Toolbar & Pills */
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Customer Delivery Card */
+    .delivery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .delivery-card.compact {
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
+
+    .delivery-card.is-absent {
+      border-left-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .delivery-card.is-paused {
+      border-left-color: var(--text-muted);
+      opacity: 0.72;
+    }
+
+    .delivery-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .cust-meta { min-width: 0; flex: 1; }
+
+    .cust-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .route-badge {
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .aging-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .aging-1m { background: var(--info-bg); color: #1d4ed8; }
+    .aging-2m { background: var(--warning-bg); color: #92400e; }
+    .aging-3m { background: var(--danger-bg); color: #991b1b; }
+
+    .cust-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cust-plan {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .day-total {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .delivery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .status-toggle {
+      min-width: 92px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .status-toggle.present { background: var(--success-bg); color: #065f46; }
+    .status-toggle.absent { background: var(--danger-bg); color: #991b1b; }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 36px;
+      overflow: hidden;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-val {
+      min-width: 48px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .extra-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid #fde68a;
+      background: var(--warning-bg);
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .extras-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .extra-chip {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-light);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 39px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-whatsapp { background: #16a34a; color: #ffffff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); }
+    .btn-amber-soft { background: var(--warning-bg); color: #92400e; }
+    .btn-sm { height: 33px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Khata Card */
+    .khata-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .khata-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .due-badge {
+      font-size: 16px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .due-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .khata-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+
+    .khata-breakdown div span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .khata-breakdown div strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .khata-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .khata-actions .btn {
+      flex: 1;
+      min-width: 82px;
+    }
+
+    /* Finance Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.highlight {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .kpi-card.highlight .stat-label,
+    .kpi-card.highlight .stat-sub { color: rgba(255, 255, 255, 0.88); }
+    .kpi-card.highlight .stat-value { color: #ffffff; font-size: 23px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .chart-wrap { width: 100%; overflow-x: auto; }
+
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .donut-legend {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    .aging-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .aging-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .aging-box span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .aging-box strong { font-size: 13px; }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-item:last-child { border-bottom: none; }
+
+    /* AI Assistant */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      min-height: 210px;
+      max-height: 45vh;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .confirm-card {
+      margin-top: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 10px;
+      padding: 9px;
+    }
+
+    .confirm-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .suggest-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mic-btn.listening, .voice-fab.listening {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+      border-color: var(--danger) !important;
+      animation: pulseRing 1.1s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* Floating Global Voice FAB */
+    .voice-fab {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      right: max(16px, calc(50% - 304px));
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 45;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 640px;
+      height: var(--nav-height);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active svg { stroke: var(--primary); }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px 26px;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 17px; font-weight: 800; margin: 0; }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group { margin-bottom: 11px; }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch-btn.selected {
+      border-color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .bill-preview {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    /* Toast with Undo */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      max-width: 92%;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    @media (min-width: 641px) {
+      body { background: #e2e8f0; }
+      .app-shell { box-shadow: 0 0 40px rgba(15, 23, 42, 0.12); }
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; max-width: 500px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2h8"/>
+            <path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/>
+            <path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="headerBusinessName">Shree Krishna Dairy</div>
+          <div class="brand-sub" id="headerSubText">Offline Mobile Dairy Khata</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="toggleWidgetBtn" title="Quick Mobile Widget Mode">Widget</button>
+        <button type="button" class="icon-btn" id="openCatalogBtn" title="Products & Cost Sheet">Rates</button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Customize & Backup">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <!-- QUICK MOBILE WIDGET PANEL -->
+      <section class="widget-panel" id="mobileWidgetPanel">
+        <div class="widget-top">
+          <div>
+            <div style="font-size:13px; font-weight:800;">Quick Dairy Widget</div>
+            <div style="font-size:11px; opacity:0.75;" id="widgetDateLabel">Today's Live Pulse</div>
+          </div>
+          <button type="button" class="icon-btn" id="openInstallHelpBtn">Add to Home Screen</button>
+        </div>
+        <div class="widget-grid" id="widgetPulseGrid"></div>
+        <div class="widget-voice-bar">
+          <button type="button" class="widget-voice-btn" id="widgetVoiceBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            Tap &amp; Speak: "Sharma Absent"
+          </button>
+          <button type="button" class="icon-btn" id="widgetMarkAllBtn" style="height:44px; padding:0 12px;">All ✓</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: DAILY DELIVERY -->
+      <section id="view-daily" class="view-section active">
+        <div class="date-bar">
+          <button type="button" class="date-nav-btn" id="prevDateBtn" aria-label="Previous Day">&lsaquo;</button>
+          <div class="date-center">
+            <input type="date" id="dailyDateInput" class="date-input" aria-label="Select Date" />
+            <button type="button" class="today-pill" id="jumpTodayBtn">Today</button>
+          </div>
+          <button type="button" class="date-nav-btn" id="nextDateBtn" aria-label="Next Day">&rsaquo;</button>
+        </div>
+
+        <div class="stats-grid" id="dailySummaryStats"></div>
+
+        <div class="toolbar-row">
+          <input type="search" id="dailySearchInput" class="search-input" placeholder="Search customer or route..." />
+          <button type="button" class="btn btn-primary" id="dailyAddCustBtn">+ Customer</button>
+        </div>
+
+        <div class="pill-tabs" id="dailyRouteTabs"></div>
+
+        <div class="pill-tabs" id="dailyFilterTabs">
+          <button type="button" class="pill-btn active" data-filter="all">All</button>
+          <button type="button" class="pill-btn" data-filter="present">Present</button>
+          <button type="button" class="pill-btn" data-filter="absent">Absent</button>
+          <button type="button" class="pill-btn" data-filter="extras">With Extras</button>
+          <button type="button" class="pill-btn" id="markAllPresentBtn" style="margin-left:auto; color:var(--primary); border-color:var(--primary-light); background:var(--primary-soft);">✓ All Present</button>
+        </div>
+
+        <div id="dailyCustomerList"></div>
+      </section>
+
+      <!-- TAB 2: PEOPLE & KHATA -->
+      <section id="view-khata" class="view-section">
+        <div class="seg-control">
+          <button type="button" class="seg-btn active" data-people-sub="customers">Customers &amp; Khata</button>
+          <button type="button" class="seg-btn" data-people-sub="staff">Staff &amp; Suppliers</button>
+        </div>
+
+        <!-- Customers Subview -->
+        <div id="subview-customers">
+          <div class="stats-grid" id="khataSummaryStats"></div>
+
+          <div class="toolbar-row">
+            <input type="search" id="khataSearchInput" class="search-input" placeholder="Search khata by name or phone..." />
+            <button type="button" class="btn btn-primary" id="khataAddCustBtn">+ Customer</button>
+          </div>
+
+          <div class="pill-tabs" id="khataFilterTabs">
+            <button type="button" class="pill-btn active" data-kfilter="all">All</button>
+            <button type="button" class="pill-btn" data-kfilter="due">Pending Due</button>
+            <button type="button" class="pill-btn" data-kfilter="2m">2M+ Overdue</button>
+            <button type="button" class="pill-btn" data-kfilter="3m">3M+ Critical</button>
+            <button type="button" class="pill-btn" data-kfilter="settled">Settled</button>
+          </div>
+
+          <div id="khataCustomerList"></div>
+        </div>
+
+        <!-- Staff & Suppliers Subview -->
+        <div id="subview-staff" style="display:none;">
+          <div class="toolbar-row">
+            <div style="flex:1; font-size:13px; color:var(--text-muted); font-weight:600;">Delivery boys, farm helpers &amp; milk suppliers</div>
+            <button type="button" class="btn btn-primary" id="addPersonBtn">+ Add Person</button>
+          </div>
+          <div id="staffPeopleList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FINANCE (MONEY IN / MONEY OUT / CHARTS) -->
+      <section id="view-dashboard" class="view-section">
+        <div class="section-head">
+          <h2 class="section-title">Money In &amp; Out Finance</h2>
+          <input type="month" id="dashMonthInput" class="form-control" style="width:auto; height:35px; font-size:12.5px; font-weight:700;" />
+        </div>
+
+        <div class="kpi-grid" id="dashKpiGrid"></div>
+
+        <!-- Money In vs Money Out Dual Bar Chart -->
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Cash Flow Chart (In vs Out)</h3>
+            <div style="display:flex; gap:4px;" id="chartRangeBtns">
+              <button type="button" class="pill-btn active" data-days="7">7D</button>
+              <button type="button" class="pill-btn" data-days="14">14D</button>
+              <button type="button" class="pill-btn" data-days="30">30D</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="dashChartContainer"></div>
+        </div>
+
+        <!-- Multi-Month Udhaar Aging Buckets -->
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Multi-Month Due Aging (1M / 2M / 3M+)</h3>
+          </div>
+          <div class="aging-grid" id="dashAgingGrid"></div>
+        </div>
+
+        <!-- Money Out Donut Breakdown -->
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Where Money Goes (Expenses)</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="openExpenseModalBtn">+ Money Out</button>
+          </div>
+          <div id="expenseDonutWrap"></div>
+        </div>
+
+        <!-- Live Cashbook (Money In & Out Stream) -->
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Cashbook (In &amp; Out Log)</h3>
+            <div style="display:flex; gap:4px;" id="cashbookFilterBtns">
+              <button type="button" class="pill-btn active" data-cb="all">All</button>
+              <button type="button" class="pill-btn" data-cb="in">Money In</button>
+              <button type="button" class="pill-btn" data-cb="out">Money Out</button>
+            </div>
+          </div>
+          <div id="cashbookList"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Top Pending Udhaar</h3>
+          </div>
+          <div id="overdueList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VOICE & AI ASSISTANT -->
+      <section id="view-assistant" class="view-section">
+        <div class="card">
+          <div class="section-head" style="margin-bottom:6px;">
+            <h2 class="section-title">Voice &amp; Hinglish Assistant</h2>
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:var(--primary-dark); cursor:pointer;">
+              <input type="checkbox" id="autoApplyVoiceToggle" checked />
+              Auto-Apply Voice
+            </label>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px;">
+            Speak or type in English/Hinglish. Supports multiple names at once (e.g., "Sharma absent and Gupta absent").
+          </p>
+          <div class="chip-wrap" id="assistantChips">
+            <button type="button" class="suggest-chip" data-cmd="Sharma absent and Gupta absent">Sharma &amp; Gupta absent</button>
+            <button type="button" class="suggest-chip" data-cmd="Sharma present">Sharma present</button>
+            <button type="button" class="suggest-chip" data-cmd="Verma ko 1L extra doodh diya">Verma +1L extra</button>
+            <button type="button" class="suggest-chip" data-cmd="Patel paid 1000 UPI">Patel paid ₹1000</button>
+            <button type="button" class="suggest-chip" data-cmd="Money in and money out this month">Money In vs Out?</button>
+            <button type="button" class="suggest-chip" data-cmd="Who has 2 month due?">2M+ overdue?</button>
+          </div>
+
+          <div class="chat-box" id="assistantChatBox"></div>
+
+          <div class="chat-input-row">
+            <button type="button" class="mic-btn" id="voiceMicBtn" title="Speak Command">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </button>
+            <input type="text" id="assistantInput" class="search-input" placeholder="Speak or type: Sharma absent..." />
+            <button type="button" class="btn btn-primary" id="assistantSendBtn">Send</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Global Voice Mic Button -->
+    <button type="button" class="voice-fab" id="globalVoiceFab" title="Voice Command: Mark Present / Absent">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="daily">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Daily</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="khata">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>People</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="dashboard">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Finance</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="assistant">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        <span>Voice AI</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shared Modal Sheet -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button type="button" class="close-btn" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+  <div class="toast" id="toastEl"><span id="toastText"></span><button type="button" class="toast-undo" id="toastUndoBtn" style="display:none;">Undo</button></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'doodh_khata_v2';
+      const THEMES = {
+        emerald: { primary: '#0f766e', dark: '#115e59', light: '#ccfbf1', soft: '#f0fdfa', label: 'Dairy Teal' },
+        blue:    { primary: '#1d4ed8', dark: '#1e3a8a', light: '#dbeafe', soft: '#eff6ff', label: 'Royal Blue' },
+        saffron: { primary: '#c2410c', dark: '#9a3412', light: '#ffedd5', soft: '#fff7ed', label: 'Saffron' },
+        slate:   { primary: '#334155', dark: '#0f172a', light: '#e2e8f0', soft: '#f8fafc', label: 'Carbon Slate' },
+        berry:   { primary: '#9d174d', dark: '#831843', light: '#fce7f3', soft: '#fdf2f8', label: 'Berry' }
+      };
+      const DONUT_COLORS = ['#0f766e', '#d97706', '#2563eb', '#dc2626', '#7c3aed', '#059669', '#db2777'];
+
+      /* ---------- Date & Formatting Helpers ---------- */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function toISODate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+      function getTodayISO() { return toISODate(new Date()); }
+      function shiftDate(iso, days) {
+        const p = iso.split('-').map(Number);
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() + days);
+        return toISODate(d);
+      }
+      function shiftMonth(yyyyMM, delta) {
+        const p = yyyyMM.split('-').map(Number);
+        const d = new Date(p[0], p[1] - 1 + delta, 1);
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+      }
+      function monthDiff(olderYYYYMM, newerYYYYMM) {
+        const a = olderYYYYMM.split('-').map(Number);
+        const b = newerYYYYMM.split('-').map(Number);
+        return (b[0] - a[0]) * 12 + (b[1] - a[1]);
+      }
+      function formatMonthLabel(yyyyMM) {
+        const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const p = yyyyMM.split('-').map(Number);
+        return (names[(p[1] || 1) - 1] || '') + ' ' + p[0];
+      }
+      function formatINR(num) {
+        const val = Number(num) || 0;
+        const sign = val < 0 ? '-' : '';
+        return sign + '₹' + Math.abs(Math.round(val)).toLocaleString('en-IN');
+      }
+      function uid(prefix) { return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      /* ---------- Seed Data (with Multi-Month Dues & Staff) ---------- */
+      function createSeedData() {
+        const today = getTodayISO();
+        const curM = today.slice(0, 7);
+        const m1 = shiftMonth(curM, -1);
+        const m2 = shiftMonth(curM, -2);
+        const m3 = shiftMonth(curM, -3);
+
+        const products = [
+          { id: 'p_cow', name: 'Cow Milk', unit: 'L', sellPrice: 64, costPrice: 48, isMilk: true },
+          { id: 'p_buf', name: 'Buffalo Milk', unit: 'L', sellPrice: 76, costPrice: 58, isMilk: true },
+          { id: 'p_pan', name: 'Fresh Paneer', unit: '250g', sellPrice: 110, costPrice: 72, isMilk: false },
+          { id: 'p_ghe', name: 'Desi Ghee', unit: '500g', sellPrice: 340, costPrice: 245, isMilk: false },
+          { id: 'p_cur', name: 'Fresh Curd', unit: '500g', sellPrice: 55, costPrice: 36, isMilk: false }
+        ];
+
+        const customers = [
+          {
+            id: 'c_1', name: 'Sharma Ji', phone: '9876543210', route: 'Morning', routeOrder: 1,
+            milkProductId: 'p_cow', defaultQty: 2, billingCycle: 'Monthly', openingBalance: 0,
+            pastDueMonths: [{ month: m2, amount: 1850 }, { month: m1, amount: 2100 }], active: true
+          },
+          {
+            id: 'c_2', name: 'Gupta Aunty', phone: '9876501122', route: 'Morning', routeOrder: 2,
+            milkProductId: 'p_buf', defaultQty: 1.5, billingCycle: 'Monthly', openingBalance: 0,
+            pastDueMonths: [], active: true
+          },
+          {
+            id: 'c_3', name: 'Verma Family', phone: '9811223344', route: 'Morning', routeOrder: 3,
+            milkProductId: 'p_cow', defaultQty: 1, billingCycle: '15-Day', openingBalance: 0,
+            pastDueMonths: [{ month: m3, amount: 1400 }, { month: m2, amount: 1650 }, { month: m1, amount: 1520 }], active: true
+          },
+          {
+            id: 'c_4', name: 'Patel Residence', phone: '9822334455', route: 'Evening', routeOrder: 4,
+            milkProductId: 'p_buf', defaultQty: 2, billingCycle: 'Monthly', openingBalance: 0,
+            pastDueMonths: [{ month: m1, amount: 950 }], active: true
+          },
+          {
+            id: 'c_5', name: 'Singh Ji', phone: '9833445566', route: 'Evening', routeOrder: 5,
+            milkProductId: 'p_cow', defaultQty: 1.5, billingCycle: 'Monthly', openingBalance: 0,
+            pastDueMonths: [], active: true
+          },
+          {
+            id: 'c_6', name: 'Meena Devi', phone: '9844556677', route: 'Morning', routeOrder: 6,
+            milkProductId: 'p_cow', defaultQty: 1, billingCycle: 'Monthly', openingBalance: 0,
+            pastDueMonths: [], active: true
+          }
+        ];
+
+        const staff = [
+          { id: 's_1', name: 'Raju Kumar', role: 'Delivery Boy', phone: '9800112233', route: 'Morning', monthlyPay: 9000 },
+          { id: 's_2', name: 'Yadav Dairy Farm', role: 'Milk Supplier', phone: '9700445566', route: 'Procurement', monthlyPay: 0 }
+        ];
+
+        const dailyLogs = {};
+        for (let offset = -10; offset <= 0; offset++) {
+          const dt = shiftDate(today, offset);
+          dailyLogs[dt] = {};
+          customers.forEach(function (c, idx) {
+            const prod = products.find(function (p) { return p.id === c.milkProductId; }) || products[0];
+            const isAbsent = (offset === -2 && idx === 1) || (offset === -5 && idx === 4);
+            const extras = [];
+            if (offset === -1 && idx === 0) extras.push({ id: uid('ex'), productId: 'p_pan', name: 'Fresh Paneer', unit: '250g', qty: 1, unitPrice: 110, unitCost: 72 });
+            if (offset === -4 && idx === 3) extras.push({ id: uid('ex'), productId: 'p_ghe', name: 'Desi Ghee', unit: '500g', qty: 1, unitPrice: 340, unitCost: 245 });
+            if (offset === 0 && idx === 2) extras.push({ id: uid('ex'), productId: 'p_cur', name: 'Fresh Curd', unit: '500g', qty: 1, unitPrice: 55, unitCost: 36 });
+            dailyLogs[dt][c.id] = {
+              status: isAbsent ? 'absent' : 'present',
+              productId: prod.id,
+              qty: isAbsent ? 0 : c.defaultQty,
+              unitPrice: prod.sellPrice,
+              unitCost: prod.costPrice,
+              extras: extras
+            };
+          });
+        }
+
+        const payments = [
+          { id: uid('pay'), date: shiftDate(today, -6), customerId: 'c_2', amount: 1100, mode: 'UPI', note: 'Monthly settle' },
+          { id: uid('pay'), date: shiftDate(today, -3), customerId: 'c_1', amount: 1200, mode: 'UPI', note: 'Old due part pay' },
+          { id: uid('pay'), date: shiftDate(today, -1), customerId: 'c_4', amount: 1400, mode: 'Cash', note: 'Weekly cash' },
+          { id: uid('pay'), date: today, customerId: 'c_5', amount: 850, mode: 'UPI', note: 'GPay received' }
+        ];
+
+        const expenses = [
+          { id: uid('exp'), date: shiftDate(today, -5), category: 'Raw Milk Purchase', amount: 1200, note: 'Yadav Dairy Farm' },
+          { id: uid('exp'), date: shiftDate(today, -4), category: 'Delivery Salary / Fuel', amount: 420, note: 'Bike petrol' },
+          { id: uid('exp'), date: shiftDate(today, -2), category: 'Packaging / Bottles', amount: 260, note: 'Pouches & caps' },
+          { id: uid('exp'), date: shiftDate(today, -1), category: 'Wastage / Spoilage', amount: 110, note: '1.5L curdled' },
+          { id: uid('exp'), date: today, category: 'Delivery Salary / Fuel', amount: 300, note: 'Raju fuel advance' }
+        ];
+
+        return {
+          settings: {
+            businessName: 'Shree Krishna Dairy',
+            ownerName: 'Dairy Owner',
+            upiId: 'krishnadairy@upi',
+            theme: 'emerald',
+            stepSize: 0.5,
+            compactCards: false,
+            autoApplyVoice: true,
+            routes: ['Morning', 'Evening'],
+            expenseCategories: [
+              'Raw Milk Purchase',
+              'Cattle Feed / Dairy Ops',
+              'Packaging / Bottles',
+              'Delivery Salary / Fuel',
+              'Wastage / Spoilage'
+            ]
+          },
+          products: products,
+          customers: customers,
+          staff: staff,
+          dailyLogs: dailyLogs,
+          payments: payments,
+          expenses: expenses
+        };
+      }
+
+      /* ---------- State & Persistence ---------- */
+      let state = loadState();
+      let lastUndoSnapshot = null;
+
+      let uiState = {
+        activeTab: 'daily',
+        peopleSubTab: 'customers',
+        widgetOpen: false,
+        selectedDate: getTodayISO(),
+        selectedMonth: getTodayISO().slice(0, 7),
+        dailyRoute: 'All',
+        dailyFilter: 'all',
+        dailySearch: '',
+        khataFilter: 'all',
+        khataSearch: '',
+        chartDays: 7,
+        cashbookFilter: 'all',
+        chatMessages: [
+          {
+            role: 'bot',
+            text: 'Namaste! Tap the floating mic anywhere to mark Present/Absent by voice (e.g., "Sharma absent", "Gupta 2 litre", "Patel paid 1000 cash"). Ask "Money in and out" or "2 month due" anytime.'
+          }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('doodh_khata_v1');
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.customers) && Array.isArray(p.products)) {
+              const seed = createSeedData();
+              p.settings = Object.assign({}, seed.settings, p.settings || {});
+              if (!Array.isArray(p.settings.routes) || !p.settings.routes.length) p.settings.routes = seed.settings.routes;
+              if (!Array.isArray(p.settings.expenseCategories) || !p.settings.expenseCategories.length) p.settings.expenseCategories = seed.settings.expenseCategories;
+              if (!Array.isArray(p.staff)) p.staff = seed.staff;
+              p.customers.forEach(function (c) {
+                if (!c.route) c.route = 'Morning';
+                if (!Array.isArray(c.pastDueMonths)) c.pastDueMonths = [];
+              });
+              return p;
+            }
+          }
+        } catch (e) {}
+        return createSeedData();
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function applyTheme() {
+        const t = THEMES[state.settings.theme] || THEMES.emerald;
+        const r = document.documentElement.style;
+        r.setProperty('--primary', t.primary);
+        r.setProperty('--primary-dark', t.dark);
+        r.setProperty('--primary-light', t.light);
+        r.setProperty('--primary-soft', t.soft);
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', t.primary);
+      }
+
+      /* ---------- Core Calculations ---------- */
+      function getProductById(id) {
+        return state.products.find(function (p) { return p.id === id; }) || state.products[0];
+      }
+
+      function getLogEntry(dateISO, customer) {
+        if (!state.dailyLogs[dateISO]) state.dailyLogs[dateISO] = {};
+        let entry = state.dailyLogs[dateISO][customer.id];
+        if (!entry) {
+          const prod = getProductById(customer.milkProductId);
+          entry = {
+            status: customer.active === false ? 'absent' : 'present',
+            productId: prod.id,
+            qty: customer.active === false ? 0 : (Number(customer.defaultQty) || 1),
+            unitPrice: Number(prod.sellPrice) || 0,
+            unitCost: Number(prod.costPrice) || 0,
+            extras: []
+          };
+          state.dailyLogs[dateISO][customer.id] = entry;
+        }
+        return entry;
+      }
+
+      function calcEntryTotals(entry) {
+        if (!entry) return { revenue: 0, cost: 0, milkLitres: 0 };
+        const milkQty = entry.status === 'absent' ? 0 : (Number(entry.qty) || 0);
+        let rev = milkQty * (Number(entry.unitPrice) || 0);
+        let cost = milkQty * (Number(entry.unitCost) || 0);
+        (entry.extras || []).forEach(function (ex) {
+          rev += (Number(ex.qty) || 0) * (Number(ex.unitPrice) || 0);
+          cost += (Number(ex.qty) || 0) * (Number(ex.unitCost) || 0);
+        });
+        return { revenue: rev, cost: cost, milkLitres: milkQty };
+      }
+
+      // Full Customer Ledger + Multi-Month Aging (FIFO payment settlement)
+      function calcCustomerLedger(customerId, fromISO, toISO) {
+        const cust = state.customers.find(function (c) { return c.id === customerId; });
+        if (!cust) return { opening: 0, pastMonthsTotal: 0, billed: 0, paid: 0, due: 0, milkLitres: 0, deliveredDays: 0, absentDays: 0, extrasTotal: 0, extrasList: [], unpaidBuckets: [], maxMonthsOverdue: 0 };
+
+        const isRange = Boolean(fromISO && toISO);
+        let billed = 0, milkLitres = 0, deliveredDays = 0, absentDays = 0, extrasTotal = 0;
+        const extrasList = [];
+        const monthlyBilledMap = {};
+
+        Object.keys(state.dailyLogs).sort().forEach(function (dt) {
+          if (isRange && (dt < fromISO || dt > toISO)) return;
+          const entry = state.dailyLogs[dt][customerId];
+          if (!entry) return;
+          const mKey = dt.slice(0, 7);
+          let dayAmt = 0;
+          if (entry.status === 'absent') {
+            absentDays += 1;
+          } else {
+            const q = Number(entry.qty) || 0;
+            if (q > 0) deliveredDays += 1;
+            milkLitres += q;
+            dayAmt += q * (Number(entry.unitPrice) || 0);
+          }
+          (entry.extras || []).forEach(function (ex) {
+            const amt = (Number(ex.qty) || 0) * (Number(ex.unitPrice) || 0);
+            extrasTotal += amt;
+            dayAmt += amt;
+            extrasList.push({ date: dt, name: ex.name, qty: ex.qty, amount: amt });
+          });
+          billed += dayAmt;
+          monthlyBilledMap[mKey] = (monthlyBilledMap[mKey] || 0) + dayAmt;
+        });
+
+        let paid = 0;
+        state.payments.forEach(function (p) {
+          if (p.customerId !== customerId) return;
+          if (isRange && (p.date < fromISO || p.date > toISO)) return;
+          paid += (Number(p.amount) || 0);
+        });
+
+        const pastMonths = (cust.pastDueMonths || []).filter(function (x) { return (Number(x.amount) || 0) > 0; });
+        const pastMonthsTotal = pastMonths.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+        const opening = (Number(cust.openingBalance) || 0) + pastMonthsTotal;
+
+        // If calculating a custom date range, also compute carry-forward due strictly BEFORE fromISO
+        let priorDue = opening;
+        if (isRange) {
+          let priorBilled = 0, priorPaid = 0;
+          Object.keys(state.dailyLogs).forEach(function (dt) {
+            if (dt < fromISO && state.dailyLogs[dt][customerId]) {
+              priorBilled += calcEntryTotals(state.dailyLogs[dt][customerId]).revenue;
+            }
+          });
+          state.payments.forEach(function (p) {
+            if (p.customerId === customerId && p.date < fromISO) priorPaid += (Number(p.amount) || 0);
+          });
+          priorDue = opening + priorBilled - priorPaid;
+        }
+
+        const due = (isRange ? priorDue : opening) + billed - paid;
+
+        // FIFO Aging across all months (only for full ledger)
+        const curM = getTodayISO().slice(0, 7);
+        const allBuckets = [];
+        if (Number(cust.openingBalance) > 0) {
+          allBuckets.push({ month: shiftMonth(curM, -3), label: 'Old Opening', amount: Number(cust.openingBalance) });
+        }
+        pastMonths.forEach(function (pm) {
+          allBuckets.push({ month: pm.month, label: formatMonthLabel(pm.month), amount: Number(pm.amount) });
+        });
+        Object.keys(monthlyBilledMap).sort().forEach(function (mKey) {
+          if (monthlyBilledMap[mKey] > 0) {
+            allBuckets.push({ month: mKey, label: formatMonthLabel(mKey), amount: monthlyBilledMap[mKey] });
+          }
+        });
+
+        // Sort oldest first and apply total payments FIFO
+        allBuckets.sort(function (a, b) { return a.month.localeCompare(b.month); });
+        let totalPaidAll = 0;
+        state.payments.forEach(function (p) { if (p.customerId === customerId) totalPaidAll += (Number(p.amount) || 0); });
+
+        let remainingPay = totalPaidAll;
+        const unpaidBuckets = [];
+        allBuckets.forEach(function (b) {
+          if (remainingPay >= b.amount) {
+            remainingPay -= b.amount;
+          } else {
+            const rem = b.amount - remainingPay;
+            remainingPay = 0;
+            const ageM = Math.max(0, monthDiff(b.month, curM));
+            unpaidBuckets.push({ month: b.month, label: b.label, amount: rem, ageMonths: ageM });
+          }
+        });
+
+        let maxMonthsOverdue = 0;
+        unpaidBuckets.forEach(function (ub) {
+          if (ub.amount > 1 && ub.ageMonths > maxMonthsOverdue) maxMonthsOverdue = ub.ageMonths;
+        });
+
+        return {
+          opening: isRange ? priorDue : opening,
+          pastMonthsTotal: pastMonthsTotal,
+          billed: billed,
+          paid: paid,
+          due: due,
+          milkLitres: milkLitres,
+          deliveredDays: deliveredDays,
+          absentDays: absentDays,
+          extrasTotal: extrasTotal,
+          extrasList: extrasList,
+          unpaidBuckets: unpaidBuckets,
+          maxMonthsOverdue: maxMonthsOverdue
+        };
+      }
+
+      function calcMonthMetrics(monthYYYYMM) {
+        let revenue = 0, cogs = 0, milkLitres = 0;
+        Object.keys(state.dailyLogs).forEach(function (dt) {
+          if (!dt.startsWith(monthYYYYMM)) return;
+          Object.keys(state.dailyLogs[dt]).forEach(function (cid) {
+            const t = calcEntryTotals(state.dailyLogs[dt][cid]);
+            revenue += t.revenue;
+            cogs += t.cost;
+            milkLitres += t.milkLitres;
+          });
+        });
+
+        let moneyIn = 0;
+        state.payments.forEach(function (p) {
+          if (p.date && p.date.startsWith(monthYYYYMM)) moneyIn += (Number(p.amount) || 0);
+        });
+
+        let moneyOut = 0;
+        const expByCat = {};
+        state.expenses.forEach(function (e) {
+          if (e.date && e.date.startsWith(monthYYYYMM)) {
+            const amt = Number(e.amount) || 0;
+            moneyOut += amt;
+            expByCat[e.category] = (expByCat[e.category] || 0) + amt;
+          }
+        });
+
+        const netCashFlow = moneyIn - moneyOut;
+        const netProfit = (revenue - cogs) - moneyOut;
+        return { revenue: revenue, cogs: cogs, moneyIn: moneyIn, moneyOut: moneyOut, netCashFlow: netCashFlow, netProfit: netProfit, milkLitres: milkLitres, expByCat: expByCat };
+      }
+
+      /* ---------- Toast & Modal ---------- */
+      let toastTimer = null;
+      function showToast(msg, allowUndo) {
+        const el = document.getElementById('toastEl');
+        const txt = document.getElementById('toastText');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        txt.textContent = msg;
+        undoBtn.style.display = allowUndo && lastUndoSnapshot ? 'inline-block' : 'none';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, allowUndo ? 4500 : 2600);
+      }
+
+      function snapshotForUndo() {
+        try { lastUndoSnapshot = JSON.stringify(state); } catch (e) { lastUndoSnapshot = null; }
+      }
+
+      document.getElementById('toastUndoBtn').addEventListener('click', function () {
+        if (!lastUndoSnapshot) return;
+        try {
+          state = JSON.parse(lastUndoSnapshot);
+          lastUndoSnapshot = null;
+          saveState();
+          renderAll();
+          showToast('Action undone', false);
+        } catch (e) {}
+      });
+
+      function openModal(title, htmlContent) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = htmlContent;
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+
+      /* ---------- Render All ---------- */
+      function renderAll() {
+        applyTheme();
+        document.getElementById('headerBusinessName').textContent = state.settings.businessName || 'DoodhKhata';
+        document.getElementById('dailyDateInput').value = uiState.selectedDate;
+        document.getElementById('dashMonthInput').value = uiState.selectedMonth;
+        document.getElementById('autoApplyVoiceToggle').checked = state.settings.autoApplyVoice !== false;
+        renderWidgetPanel();
+        renderDailyView();
+        renderKhataView();
+        renderStaffView();
+        renderDashboardView();
+        renderAssistantChat();
+        syncToAndroidWidget();
+      }
+
+      function renderWidgetPanel() {
+        const panel = document.getElementById('mobileWidgetPanel');
+        const btn = document.getElementById('toggleWidgetBtn');
+        panel.classList.toggle('open', uiState.widgetOpen);
+        btn.classList.toggle('active-pill', uiState.widgetOpen);
+        if (!uiState.widgetOpen) return;
+
+        const today = getTodayISO();
+        let litres = 0, present = 0, active = 0;
+        state.customers.forEach(function (c) {
+          if (c.active === false) return;
+          active++;
+          const e = getLogEntry(today, c);
+          if (e.status !== 'absent') { present++; litres += (Number(e.qty) || 0); }
+        });
+        let todayIn = 0;
+        state.payments.forEach(function (p) { if (p.date === today) todayIn += (Number(p.amount) || 0); });
+        let totalDue = 0;
+        state.customers.forEach(function (c) { const d = calcCustomerLedger(c.id).due; if (d > 0) totalDue += d; });
+
+        document.getElementById('widgetDateLabel').textContent = 'Today (' + today + ') • ' + present + '/' + active + ' Present';
+        document.getElementById('widgetPulseGrid').innerHTML =
+          '<div class="widget-tile"><span>Today Milk</span><strong>' + litres.toFixed(1).replace(/\.0$/, '') + ' L</strong></div>' +
+          '<div class="widget-tile"><span>Cash In Today</span><strong style="color:#34d399;">' + formatINR(todayIn) + '</strong></div>' +
+          '<div class="widget-tile"><span>Total Udhaar</span><strong style="color:#fbbf24;">' + formatINR(totalDue) + '</strong></div>';
+      }
+
+      function renderDailyView() {
+        const dt = uiState.selectedDate;
+        const routes = ['All'].concat(state.settings.routes || ['Morning', 'Evening']);
+        document.getElementById('dailyRouteTabs').innerHTML = routes.map(function (r) {
+          return '<button type="button" class="pill-btn ' + (uiState.dailyRoute === r ? 'active' : '') + '" data-route="' + escapeHtml(r) + '">' + escapeHtml(r === 'All' ? 'All Routes' : r + ' Route') + '</button>';
+        }).join('');
+
+        const activeCustomers = state.customers
+          .filter(function (c) { return c.active !== false; })
+          .filter(function (c) { return uiState.dailyRoute === 'All' || (c.route || 'Morning') === uiState.dailyRoute; })
+          .sort(function (a, b) { return (a.routeOrder || 999) - (b.routeOrder || 999); });
+
+        let totalLitres = 0, presentCount = 0, absentCount = 0, todayRev = 0, extraItemsCount = 0;
+        activeCustomers.forEach(function (c) {
+          const entry = getLogEntry(dt, c);
+          const t = calcEntryTotals(entry);
+          totalLitres += t.milkLitres;
+          todayRev += t.revenue;
+          if (entry.status === 'absent') absentCount++; else presentCount++;
+          extraItemsCount += (entry.extras || []).length;
+        });
+
+        document.getElementById('dailySummaryStats').innerHTML =
+          '<div class="stat-box"><div class="stat-label">Milk Load</div><div class="stat-value teal">' + totalLitres.toFixed(1).replace(/\.0$/, '') + ' L</div><div class="stat-sub">' + extraItemsCount + ' extra(s)</div></div>' +
+          '<div class="stat-box"><div class="stat-label">Attendance</div><div class="stat-value green">' + presentCount + ' / ' + activeCustomers.length + '</div><div class="stat-sub">' + absentCount + ' absent</div></div>' +
+          '<div class="stat-box"><div class="stat-label">Day Billed</div><div class="stat-value">' + formatINR(todayRev) + '</div><div class="stat-sub">Locked rates</div></div>';
+
+        const q = uiState.dailySearch.trim().toLowerCase();
+        const filtered = activeCustomers.filter(function (c) {
+          const entry = getLogEntry(dt, c);
+          if (q && !c.name.toLowerCase().includes(q) && !(c.phone || '').includes(q) && !(c.route || '').toLowerCase().includes(q)) return false;
+          if (uiState.dailyFilter === 'present' && entry.status !== 'present') return false;
+          if (uiState.dailyFilter === 'absent' && entry.status !== 'absent') return false;
+          if (uiState.dailyFilter === 'extras' && (!entry.extras || entry.extras.length === 0)) return false;
+          return true;
+        });
+
+        const container = document.getElementById('dailyCustomerList');
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="card empty-state">No active customers in this view. Tap <strong>+ Customer</strong> to add one.</div>';
+          return;
+        }
+
+        const compactCls = state.settings.compactCards ? ' compact' : '';
+        container.innerHTML = filtered.map(function (c) {
+          const entry = getLogEntry(dt, c);
+          const prod = getProductById(entry.productId || c.milkProductId);
+          const totals = calcEntryTotals(entry);
+          const isAbsent = entry.status === 'absent';
+          const extrasHtml = (entry.extras && entry.extras.length > 0)
+            ? '<div class="extras-tags">' + entry.extras.map(function (ex) {
+                return '<span class="extra-chip">' + escapeHtml(ex.qty + '× ' + ex.name) + ' (' + formatINR(ex.qty * ex.unitPrice) + ')</span>';
+              }).join('') + '</div>'
+            : '';
+
+          return (
+            '<div class="delivery-card ' + (isAbsent ? 'is-absent' : '') + compactCls + '">' +
+              '<div class="delivery-top">' +
+                '<div class="cust-meta">' +
+                  '<div class="cust-name-row">' +
+                    '<span class="route-badge">#' + (c.routeOrder || 1) + ' ' + escapeHtml(c.route || 'Morning') + '</span>' +
+                    '<span class="cust-name">' + escapeHtml(c.name) + '</span>' +
+                  '</div>' +
+                  '<div class="cust-plan">' + escapeHtml(prod.name) + ' • ' + formatINR(entry.unitPrice) + '/' + escapeHtml(prod.unit) + '</div>' +
+                '</div>' +
+                '<div class="day-total">' + formatINR(totals.revenue) + '</div>' +
+              '</div>' +
+              '<div class="delivery-controls">' +
+                '<button type="button" class="status-toggle ' + (isAbsent ? 'absent' : 'present') + '" data-action="toggle-status" data-cid="' + c.id + '">' +
+                  (isAbsent ? '✕ Absent' : '✓ Present') +
+                '</button>' +
+                '<div class="qty-stepper">' +
+                  '<button type="button" class="step-btn" data-action="qty-minus" data-cid="' + c.id + '" aria-label="Decrease">&minus;</button>' +
+                  '<span class="step-val">' + (isAbsent ? '0' : entry.qty) + ' L</span>' +
+                  '<button type="button" class="step-btn" data-action="qty-plus" data-cid="' + c.id + '" aria-label="Increase">+</button>' +
+                '</div>' +
+                '<button type="button" class="extra-btn" data-action="open-extra" data-cid="' + c.id + '">+ Extra</button>' +
+              '</div>' +
+              extrasHtml +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderKhataView() {
+        let totalDue = 0, overdue2M = 0, totalPaid = 0;
+        const rows = state.customers.map(function (c) {
+          const ledger = calcCustomerLedger(c.id);
+          if (ledger.due > 0) totalDue += ledger.due;
+          if (ledger.maxMonthsOverdue >= 2 && ledger.due > 0) overdue2M += ledger.due;
+          totalPaid += ledger.paid;
+          return { customer: c, ledger: ledger };
+        });
+
+        document.getElementById('khataSummaryStats').innerHTML =
+          '<div class="stat-box"><div class="stat-label">Total Udhaar</div><div class="stat-value red">' + formatINR(totalDue) + '</div><div class="stat-sub">All customers</div></div>' +
+          '<div class="stat-box"><div class="stat-label">2M+ Overdue</div><div class="stat-value amber">' + formatINR(overdue2M) + '</div><div class="stat-sub">Needs follow-up</div></div>' +
+          '<div class="stat-box"><div class="stat-label">Money In</div><div class="stat-value green">' + formatINR(totalPaid) + '</div><div class="stat-sub">Total received</div></div>';
+
+        const q = uiState.khataSearch.trim().toLowerCase();
+        const filtered = rows.filter(function (r) {
+          if (q && !r.customer.name.toLowerCase().includes(q) && !(r.customer.phone || '').includes(q)) return false;
+          if (uiState.khataFilter === 'due' && r.ledger.due <= 0) return false;
+          if (uiState.khataFilter === '2m' && !(r.ledger.due > 0 && r.ledger.maxMonthsOverdue >= 2)) return false;
+          if (uiState.khataFilter === '3m' && !(r.ledger.due > 0 && r.ledger.maxMonthsOverdue >= 3)) return false;
+          if (uiState.khataFilter === 'settled' && r.ledger.due > 0) return false;
+          return true;
+        });
+
+        const container = document.getElementById('khataCustomerList');
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="card empty-state">No customers match this khata filter.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (r) {
+          const c = r.customer;
+          const l = r.ledger;
+          const prod = getProductById(c.milkProductId);
+          const dueClass = l.due > 0 ? 'red' : 'green';
+          const dueText = l.due > 0 ? 'Net Due' : (l.due < 0 ? 'Advance' : 'Settled');
+          let ageBadge = '';
+          if (l.due > 0 && l.maxMonthsOverdue >= 3) ageBadge = '<span class="aging-badge aging-3m">3M+ Critical</span>';
+          else if (l.due > 0 && l.maxMonthsOverdue === 2) ageBadge = '<span class="aging-badge aging-2m">2M Overdue</span>';
+          else if (l.due > 0 && l.maxMonthsOverdue === 1) ageBadge = '<span class="aging-badge aging-1m">1M Due</span>';
+
+          const pausedBadge = c.active === false ? '<span class="route-badge">Stopped/Paused</span>' : '';
+          const unpaidStr = l.unpaidBuckets.length > 1
+            ? '<div style="font-size:11px; color:var(--warning); font-weight:700; margin-bottom:8px;">Pending Months: ' +
+              l.unpaidBuckets.map(function (b) { return b.label + ' (' + formatINR(b.amount) + ')'; }).join(' + ') + '</div>'
+            : '';
+
+          return (
+            '<div class="khata-card">' +
+              '<div class="khata-header">' +
+                '<div class="cust-meta">' +
+                  '<div class="cust-name-row">' +
+                    '<span class="cust-name">' + escapeHtml(c.name) + '</span>' +
+                    ageBadge + pausedBadge +
+                  '</div>' +
+                  '<div class="cust-plan">' + escapeHtml(c.phone || 'No phone') + ' • ' + c.defaultQty + 'L ' + escapeHtml(prod.name) + ' • ' + escapeHtml(c.route || 'Morning') + '</div>' +
+                '</div>' +
+                '<div class="due-badge ' + dueClass + '">' +
+                  '<div class="due-label">' + dueText + '</div>' +
+                  formatINR(Math.abs(l.due)) +
+                '</div>' +
+              '</div>' +
+              unpaidStr +
+              '<div class="khata-breakdown">' +
+                '<div><span>Past Dues</span><strong>' + formatINR(l.opening) + '</strong></div>' +
+                '<div><span>Billed (' + l.milkLitres.toFixed(1).replace(/\.0$/, '') + 'L)</span><strong>' + formatINR(l.billed) + '</strong></div>' +
+                '<div><span>Paid</span><strong>' + formatINR(l.paid) + '</strong></div>' +
+              '</div>' +
+              '<div class="khata-actions">' +
+                '<button type="button" class="btn btn-primary btn-sm" data-kaction="pay" data-cid="' + c.id + '">₹ Receive</button>' +
+                '<button type="button" class="btn btn-whatsapp btn-sm" data-kaction="bill" data-cid="' + c.id + '">Any-Day Bill</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-kaction="edit" data-cid="' + c.id + '">Edit</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderStaffView() {
+        const list = state.staff || [];
+        const container = document.getElementById('staffPeopleList');
+        if (!list.length) {
+          container.innerHTML = '<div class="card empty-state">No staff or suppliers added yet. Tap <strong>+ Add Person</strong> to track delivery boys or milk suppliers.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function (s) {
+          return (
+            '<div class="khata-card">' +
+              '<div class="khata-header">' +
+                '<div class="cust-meta">' +
+                  '<div class="cust-name-row"><span class="cust-name">' + escapeHtml(s.name) + '</span><span class="route-badge">' + escapeHtml(s.role) + '</span></div>' +
+                  '<div class="cust-plan">' + escapeHtml(s.phone || 'No phone') + (s.route ? ' • ' + escapeHtml(s.route) : '') + (s.monthlyPay ? ' • Salary: ' + formatINR(s.monthlyPay) + '/mo' : '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="khata-actions">' +
+                '<button type="button" class="btn btn-amber-soft btn-sm" data-saction="payout" data-sid="' + s.id + '">₹ Record Payout (Money Out)</button>' +
+                '<button type="button" class="btn btn-danger-soft btn-sm" data-saction="del" data-sid="' + s.id + '" style="flex:0;">Remove</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderDashboardView() {
+        const m = calcMonthMetrics(uiState.selectedMonth);
+        const netFlowColor = m.netCashFlow >= 0 ? '#a7f3d0' : '#fecaca';
+
+        document.getElementById('dashKpiGrid').innerHTML =
+          '<div class="kpi-card highlight">' +
+            '<div class="stat-label">Net Cash Flow (' + uiState.selectedMonth + ')</div>' +
+            '<div class="stat-value" style="color:' + netFlowColor + ';">' + formatINR(m.netCashFlow) + '</div>' +
+            '<div class="stat-sub">Money In ' + formatINR(m.moneyIn) + ' &minus; Money Out ' + formatINR(m.moneyOut) + ' • Est. Net Profit: ' + formatINR(m.netProfit) + '</div>' +
+          '</div>' +
+          '<div class="kpi-card">' +
+            '<div class="stat-label">Money Coming In</div>' +
+            '<div class="stat-value green">' + formatINR(m.moneyIn) + '</div>' +
+            '<div class="stat-sub">Cash + UPI collected</div>' +
+          '</div>' +
+          '<div class="kpi-card">' +
+            '<div class="stat-label">Money Going Out</div>' +
+            '<div class="stat-value red">' + formatINR(m.moneyOut) + '</div>' +
+            '<div class="stat-sub">Expenses &amp; payouts</div>' +
+          '</div>' +
+          '<div class="kpi-card">' +
+            '<div class="stat-label">Billed Revenue</div>' +
+            '<div class="stat-value teal">' + formatINR(m.revenue) + '</div>' +
+            '<div class="stat-sub">' + m.milkLitres.toFixed(1).replace(/\.0$/, '') + ' L delivered</div>' +
+          '</div>' +
+          '<div class="kpi-card">' +
+            '<div class="stat-label">Est. Net Profit</div>' +
+            '<div class="stat-value ' + (m.netProfit >= 0 ? 'green' : 'red') + '">' + formatINR(m.netProfit) + '</div>' +
+            '<div class="stat-sub">After milk cost &amp; exp</div>' +
+          '</div>';
+
+        // Cash Flow Dual Bar Chart (Money In vs Money Out)
+        const nDays = uiState.chartDays || 7;
+        const today = getTodayISO();
+        const series = [];
+        let maxVal = 200;
+        for (let i = -(nDays - 1); i <= 0; i++) {
+          const dt = shiftDate(today, i);
+          let mIn = 0, mOut = 0;
+          state.payments.forEach(function (p) { if (p.date === dt) mIn += (Number(p.amount) || 0); });
+          state.expenses.forEach(function (e) { if (e.date === dt) mOut += (Number(e.amount) || 0); });
+          if (mIn > maxVal) maxVal = mIn;
+          if (mOut > maxVal) maxVal = mOut;
+          series.push({ label: dt.slice(8, 10) + '/' + dt.slice(5, 7), mIn: mIn, mOut: mOut });
+        }
+
+        const svgW = Math.max(500, nDays * 34);
+        const svgH = 165;
+        const chartH = 118;
+        const slot = svgW / series.length;
+        const barW = Math.max(6, Math.min(16, Math.floor((slot - 10) / 2)));
+        const stepLabel = nDays <= 7 ? 1 : (nDays <= 14 ? 2 : 5);
+
+        const barsSvg = series.map(function (d, idx) {
+          const x = idx * slot + (slot - (barW * 2 + 3)) / 2;
+          const inH = Math.round((d.mIn / maxVal) * chartH);
+          const outH = Math.round((d.mOut / maxVal) * chartH);
+          const lbl = (idx % stepLabel === 0 || idx === series.length - 1)
+            ? '<text x="' + (x + barW + 1) + '" y="' + (svgH - 7) + '" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">' + d.label + '</text>'
+            : '';
+          return (
+            '<g>' +
+              '<rect x="' + x + '" y="' + (chartH - inH + 14) + '" width="' + barW + '" height="' + Math.max(2, inH) + '" rx="3" fill="#059669"></rect>' +
+              '<rect x="' + (x + barW + 3) + '" y="' + (chartH - outH + 14) + '" width="' + barW + '" height="' + Math.max(2, outH) + '" rx="3" fill="#dc2626" opacity="0.85"></rect>' +
+              lbl +
+            '</g>'
+          );
+        }).join('');
+
+        document.getElementById('dashChartContainer').innerHTML =
+          '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:100%; min-width:' + Math.min(svgW, 560) + 'px; height:168px; display:block;" role="img" aria-label="Money In vs Money Out Chart">' +
+            '<line x1="0" y1="' + (chartH + 14) + '" x2="' + svgW + '" y2="' + (chartH + 14) + '" stroke="#e2e8f0" stroke-width="1"/>' +
+            barsSvg +
+          '</svg>' +
+          '<div style="display:flex; gap:16px; justify-content:center; font-size:11.5px; color:var(--text-muted); margin-top:4px;">' +
+            '<span><strong style="color:#059669;">■</strong> Money In (Received)</span>' +
+            '<span><strong style="color:#dc2626;">■</strong> Money Out (Spent)</span>' +
+          '</div>';
+
+        // Multi-Month Aging Summary Buckets
+        let bCur = 0, b1 = 0, b2 = 0, b3 = 0;
+        state.customers.forEach(function (c) {
+          const l = calcCustomerLedger(c.id);
+          l.unpaidBuckets.forEach(function (ub) {
+            if (ub.ageMonths >= 3) b3 += ub.amount;
+            else if (ub.ageMonths === 2) b2 += ub.amount;
+            else if (ub.ageMonths === 1) b1 += ub.amount;
+            else bCur += ub.amount;
+          });
+        });
+
+        document.getElementById('dashAgingGrid').innerHTML =
+          '<div class="aging-box"><span>Current</span><strong class="teal">' + formatINR(bCur) + '</strong></div>' +
+          '<div class="aging-box"><span>1M Due</span><strong style="color:#1d4ed8;">' + formatINR(b1) + '</strong></div>' +
+          '<div class="aging-box"><span>2M Overdue</span><strong class="amber">' + formatINR(b2) + '</strong></div>' +
+          '<div class="aging-box"><span>3M+ Critical</span><strong class="red">' + formatINR(b3) + '</strong></div>';
+
+        // Money Out Donut Chart
+        const catKeys = Object.keys(m.expByCat);
+        const donutWrap = document.getElementById('expenseDonutWrap');
+        if (!catKeys.length || m.moneyOut <= 0) {
+          donutWrap.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">No money out logged for ' + uiState.selectedMonth + '.</div>';
+        } else {
+          let offset = 0;
+          const circ = 2 * Math.PI * 42;
+          const arcs = catKeys.map(function (cat, idx) {
+            const pct = m.expByCat[cat] / m.moneyOut;
+            const dash = pct * circ;
+            const seg = '<circle cx="56" cy="56" r="42" fill="none" stroke="' + DONUT_COLORS[idx % DONUT_COLORS.length] + '" stroke-width="18" stroke-dasharray="' + dash.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-dashoffset="' + (-offset).toFixed(1) + '" transform="rotate(-90 56 56)"></circle>';
+            offset += dash;
+            return seg;
+          }).join('');
+
+          const legendHtml = catKeys.map(function (cat, idx) {
+            const amt = m.expByCat[cat];
+            const pct = Math.round((amt / m.moneyOut) * 100);
+            return '<div class="legend-row"><span><span class="legend-dot" style="background:' + DONUT_COLORS[idx % DONUT_COLORS.length] + ';"></span>' + escapeHtml(cat) + '</span><strong>' + formatINR(amt) + ' (' + pct + '%)</strong></div>';
+          }).join('');
+
+          donutWrap.innerHTML =
+            '<div class="donut-layout">' +
+              '<svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Expense Breakdown Donut">' +
+                arcs +
+                '<text x="56" y="54" text-anchor="middle" font-size="11" fill="#64748b" font-weight="700">OUT</text>' +
+                '<text x="56" y="68" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="800">' + formatINR(m.moneyOut) + '</text>' +
+              '</svg>' +
+              '<div class="donut-legend">' + legendHtml + '</div>' +
+            '</div>';
+        }
+
+        // Combined Cashbook Stream (Money In + Money Out)
+        const stream = [];
+        state.payments.forEach(function (p) {
+          if (!p.date || !p.date.startsWith(uiState.selectedMonth)) return;
+          const c = state.customers.find(function (x) { return x.id === p.customerId; });
+          stream.push({ id: p.id, type: 'in', date: p.date, title: (c ? c.name : 'Customer') + ' (' + p.mode + ')', note: p.note || 'Payment received', amount: p.amount });
+        });
+        state.expenses.forEach(function (e) {
+          if (!e.date || !e.date.startsWith(uiState.selectedMonth)) return;
+          stream.push({ id: e.id, type: 'out', date: e.date, title: e.category, note: e.note || 'Expense', amount: e.amount });
+        });
+        stream.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+        const filteredStream = stream.filter(function (x) { return uiState.cashbookFilter === 'all' || x.type === uiState.cashbookFilter; });
+        const cbEl = document.getElementById('cashbookList');
+        if (!filteredStream.length) {
+          cbEl.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">No cashbook entries for this filter.</div>';
+        } else {
+          cbEl.innerHTML = filteredStream.slice(0, 15).map(function (item) {
+            const isIn = item.type === 'in';
+            return (
+              '<div class="list-item">' +
+                '<div>' +
+                  '<div style="font-size:13px; font-weight:700;">' + escapeHtml(item.title) + '</div>' +
+                  '<div style="font-size:11px; color:var(--text-muted);">' + escapeHtml(item.date) + ' • ' + escapeHtml(item.note) + '</div>' +
+                '</div>' +
+                '<div style="display:flex; align-items:center; gap:7px;">' +
+                  '<strong style="font-size:13.5px; color:' + (isIn ? 'var(--success)' : 'var(--danger)') + ';">' + (isIn ? '+' : '-') + formatINR(item.amount) + '</strong>' +
+                  (!isIn ? '<button type="button" class="btn btn-danger-soft btn-sm" data-del-exp="' + item.id + '" aria-label="Delete">✕</button>' : '') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Top Pending Udhaar
+        const pendingList = state.customers
+          .map(function (c) { return { c: c, l: calcCustomerLedger(c.id) }; })
+          .filter(function (x) { return x.l.due > 0; })
+          .sort(function (a, b) { return b.l.due - a.l.due; })
+          .slice(0, 5);
+
+        const overdueEl = document.getElementById('overdueList');
+        if (!pendingList.length) {
+          overdueEl.innerHTML = '<div style="font-size:13px; color:var(--success); font-weight:700;">All customer accounts are settled!</div>';
+        } else {
+          overdueEl.innerHTML = pendingList.map(function (item) {
+            const tag = item.l.maxMonthsOverdue >= 2 ? ' <span class="aging-badge ' + (item.l.maxMonthsOverdue >= 3 ? 'aging-3m' : 'aging-2m') + '">' + item.l.maxMonthsOverdue + 'M+</span>' : '';
+            return (
+              '<div class="list-item">' +
+                '<div><div style="font-size:13.5px; font-weight:700;">' + escapeHtml(item.c.name) + tag + '</div><div style="font-size:11px; color:var(--text-muted);">' + escapeHtml(item.c.phone || '') + '</div></div>' +
+                '<div style="display:flex; align-items:center; gap:8px;">' +
+                  '<strong class="red" style="font-size:14px;">' + formatINR(item.l.due) + '</strong>' +
+                  '<button type="button" class="btn btn-whatsapp btn-sm" data-dash-bill="' + item.c.id + '">Bill</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ---------- Modals ---------- */
+      function openExtraModal(customerId) {
+        const cust = state.customers.find(function (c) { return c.id === customerId; });
+        if (!cust) return;
+        const dt = uiState.selectedDate;
+        const entry = getLogEntry(dt, cust);
+
+        const existingHtml = (entry.extras && entry.extras.length > 0)
+          ? '<div style="margin-bottom:12px;"><div class="form-label">Added on ' + dt + '</div>' +
+            entry.extras.map(function (ex) {
+              return '<div class="list-item"><div><strong>' + escapeHtml(ex.qty + '× ' + ex.name) + '</strong></div><div style="display:flex; gap:8px; align-items:center;"><strong>' + formatINR(ex.qty * ex.unitPrice) + '</strong><button type="button" class="btn btn-danger-soft btn-sm" data-rem-extra="' + ex.id + '">Remove</button></div></div>';
+            }).join('') + '</div>'
+          : '';
+
+        const optionsHtml = state.products.map(function (p) {
+          return '<option value="' + p.id + '">' + escapeHtml(p.name) + ' (' + escapeHtml(p.unit) + ') — ' + formatINR(p.sellPrice) + '</option>';
+        }).join('');
+
+        openModal('Add Extra — ' + cust.name,
+          existingHtml +
+          '<form id="extraForm">' +
+            '<div class="form-group"><label class="form-label" for="extraProdSelect">Product</label><select id="extraProdSelect" class="form-control">' + optionsHtml + '</select></div>' +
+            '<div class="form-group"><label class="form-label" for="extraQtyInput">Quantity</label><input type="number" id="extraQtyInput" class="form-control" value="1" min="0.25" step="0.25" required /></div>' +
+            '<button type="submit" class="btn btn-primary btn-block">Add to ' + dt + '</button>' +
+          '</form>'
+        );
+
+        document.getElementById('extraForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const prod = getProductById(document.getElementById('extraProdSelect').value);
+          const qty = parseFloat(document.getElementById('extraQtyInput').value);
+          if (!qty || qty <= 0) return;
+          entry.extras = entry.extras || [];
+          entry.extras.push({ id: uid('ex'), productId: prod.id, name: prod.name, unit: prod.unit, qty: qty, unitPrice: prod.sellPrice, unitCost: prod.costPrice });
+          saveState(); renderAll(); openExtraModal(customerId);
+          showToast('Added ' + qty + '× ' + prod.name);
+        });
+
+        document.getElementById('modalBody').querySelectorAll('[data-rem-extra]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const exId = btn.getAttribute('data-rem-extra');
+            entry.extras = (entry.extras || []).filter(function (x) { return x.id !== exId; });
+            saveState(); renderAll(); openExtraModal(customerId);
+            showToast('Removed extra');
+          });
+        });
+      }
+
+      function openPaymentModal(customerId) {
+        const cust = state.customers.find(function (c) { return c.id === customerId; });
+        if (!cust) return;
+        const ledger = calcCustomerLedger(customerId);
+        const suggested = ledger.due > 0 ? Math.round(ledger.due) : '';
+
+        openModal('Receive Money — ' + cust.name,
+          '<div style="background:var(--primary-soft); padding:10px 12px; border-radius:10px; margin-bottom:12px; font-size:13px;">Current Net Due: <strong>' + formatINR(ledger.due) + '</strong></div>' +
+          '<form id="paymentForm">' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="payAmount">Amount (₹)</label><input type="number" id="payAmount" class="form-control" value="' + suggested + '" min="1" required /></div>' +
+              '<div class="form-group"><label class="form-label" for="payMode">Mode</label><select id="payMode" class="form-control"><option value="UPI">UPI</option><option value="Cash">Cash</option><option value="Bank">Bank Transfer</option></select></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label" for="payDate">Date</label><input type="date" id="payDate" class="form-control" value="' + getTodayISO() + '" required /></div>' +
+            '<div class="form-group"><label class="form-label" for="payNote">Note</label><input type="text" id="payNote" class="form-control" placeholder="e.g. Settled Oct+Nov due" /></div>' +
+            '<button type="submit" class="btn btn-success btn-block">Save Payment (Money In)</button>' +
+          '</form>'
+        );
+
+        document.getElementById('paymentForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const amt = parseFloat(document.getElementById('payAmount').value);
+          if (!amt || amt <= 0) return;
+          state.payments.push({ id: uid('pay'), date: document.getElementById('payDate').value || getTodayISO(), customerId: customerId, amount: amt, mode: document.getElementById('payMode').value, note: document.getElementById('payNote').value.trim() });
+          saveState(); closeModal(); renderAll();
+          showToast('Received ' + formatINR(amt) + ' from ' + cust.name);
+        });
+      }
+
+      // ANY-DAY / CUSTOM DATE-RANGE BILL CALCULATOR + WHATSAPP + MID-DAY STOP
+      function openWhatsAppBillModal(customerId) {
+        const cust = state.customers.find(function (c) { return c.id === customerId; });
+        if (!cust) return;
+        const today = getTodayISO();
+        const monthStart = today.slice(0, 8) + '01';
+
+        openModal('Any-Day Bill Calculator — ' + cust.name,
+          '<div class="pill-tabs" id="billPresetTabs">' +
+            '<button type="button" class="pill-btn active" data-preset="all">Full Running</button>' +
+            '<button type="button" class="pill-btn" data-preset="month">This Month</button>' +
+            '<button type="button" class="pill-btn" data-preset="15d">Last 15 Days</button>' +
+            '<button type="button" class="pill-btn" data-preset="today">Today Only</button>' +
+          '</div>' +
+          '<div class="form-row" style="margin-bottom:10px;">' +
+            '<div><label class="form-label" for="billFromDate">From Date (Any Day)</label><input type="date" id="billFromDate" class="form-control" value="' + monthStart + '" /></div>' +
+            '<div><label class="form-label" for="billToDate">To Date (e.g. Today)</label><input type="date" id="billToDate" class="form-control" value="' + today + '" /></div>' +
+          '</div>' +
+          '<div class="bill-preview" id="billTextBox"></div>' +
+          '<div style="display:flex; gap:8px; margin-bottom:10px;">' +
+            '<button type="button" class="btn btn-outline" id="copyBillBtn" style="flex:1;">Copy Bill</button>' +
+            '<a id="waSendLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="flex:1; text-decoration:none;">WhatsApp Bill</a>' +
+          '</div>' +
+          '<button type="button" class="btn btn-amber-soft btn-block btn-sm" id="midDayStopBtn">' +
+            (cust.active === false ? 'Resume Daily Milk Subscription' : 'Customer Stopped Mid-Day? Pause Milk From Tomorrow') +
+          '</button>'
+        );
+
+        let activePreset = 'all';
+        let currentBillText = '';
+
+        function updateBillCalc() {
+          const fromD = document.getElementById('billFromDate').value;
+          const toD = document.getElementById('billToDate').value;
+          const useRange = activePreset !== 'all' && fromD && toD;
+          const l = useRange ? calcCustomerLedger(customerId, fromD, toD) : calcCustomerLedger(customerId);
+          const prod = getProductById(cust.milkProductId);
+          const biz = state.settings.businessName || 'DoodhKhata';
+          const upi = state.settings.upiId || '';
+          const periodLabel = useRange ? (fromD + ' to ' + toD) : ('Full Running Khata (till ' + today + ')');
+
+          const multiMonthLines = (!useRange && l.unpaidBuckets.length > 1)
+            ? 'Month-wise Pending:\n' + l.unpaidBuckets.map(function (b) { return '  • ' + b.label + ': ' + formatINR(b.amount); }).join('\n') + '\n'
+            : '';
+
+          currentBillText =
+            '*' + biz + ' — Milk Bill*\n' +
+            'Customer: ' + cust.name + '\n' +
+            'Period: ' + periodLabel + '\n' +
+            '-------------------------\n' +
+            'Delivered Days: ' + l.deliveredDays + ' | Absent: ' + l.absentDays + '\n' +
+            'Milk (' + prod.name + '): ' + l.milkLitres.toFixed(1).replace(/\.0$/, '') + ' L\n' +
+            'Extras (Paneer/Ghee/Curd): ' + formatINR(l.extrasTotal) + '\n' +
+            'Period Billed: ' + formatINR(l.billed) + '\n' +
+            'Previous Carried Due: ' + formatINR(l.opening) + '\n' +
+            'Payments Received: -' + formatINR(l.paid) + '\n' +
+            multiMonthLines +
+            '-------------------------\n' +
+            '*Net Payable Now: ' + formatINR(Math.max(0, l.due)) + '*\n' +
+            (upi ? 'UPI ID: ' + upi + '\n' : '') +
+            'Thank you!';
+
+          document.getElementById('billTextBox').textContent = currentBillText;
+          const cleanPhone = (cust.phone || '').replace(/\D/g, '');
+          const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+          document.getElementById('waSendLink').setAttribute('href', 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(currentBillText));
+        }
+
+        document.getElementById('billPresetTabs').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-preset]');
+          if (!btn) return;
+          activePreset = btn.getAttribute('data-preset');
+          document.querySelectorAll('#billPresetTabs .pill-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          if (activePreset === 'month') {
+            document.getElementById('billFromDate').value = monthStart;
+            document.getElementById('billToDate').value = today;
+          } else if (activePreset === '15d') {
+            document.getElementById('billFromDate').value = shiftDate(today, -14);
+            document.getElementById('billToDate').value = today;
+          } else if (activePreset === 'today') {
+            document.getElementById('billFromDate').value = today;
+            document.getElementById('billToDate').value = today;
+          }
+          updateBillCalc();
+        });
+
+        ['billFromDate', 'billToDate'].forEach(function (id) {
+          document.getElementById(id).addEventListener('change', function () {
+            activePreset = 'custom';
+            document.querySelectorAll('#billPresetTabs .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+            updateBillCalc();
+          });
+        });
+
+        document.getElementById('copyBillBtn').addEventListener('click', function () {
+          copyTextFallback(currentBillText);
+          showToast('Bill text copied!');
+        });
+
+        document.getElementById('midDayStopBtn').addEventListener('click', function () {
+          cust.active = cust.active === false ? true : false;
+          saveState();
+          renderAll();
+          closeModal();
+          showToast(cust.active ? ('Resumed milk for ' + cust.name) : ('Paused future deliveries for ' + cust.name));
+        });
+
+        updateBillCalc();
+      }
+
+      function copyTextFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () { execCopy(text); });
+        } else { execCopy(text); }
+      }
+      function execCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function openCustomerModal(customerId) {
+        const existing = customerId ? state.customers.find(function (c) { return c.id === customerId; }) : null;
+        const milkProds = state.products.filter(function (p) { return p.isMilk; });
+        const milkOptions = (milkProds.length ? milkProds : state.products).map(function (p) {
+          const sel = existing && existing.milkProductId === p.id ? ' selected' : '';
+          return '<option value="' + p.id + '"' + sel + '>' + escapeHtml(p.name) + ' (' + formatINR(p.sellPrice) + '/' + escapeHtml(p.unit) + ')</option>';
+        }).join('');
+
+        const routeOpts = (state.settings.routes || ['Morning', 'Evening']).map(function (r) {
+          const sel = existing && existing.route === r ? ' selected' : '';
+          return '<option value="' + escapeHtml(r) + '"' + sel + '>' + escapeHtml(r) + '</option>';
+        }).join('');
+
+        const curM = getTodayISO().slice(0, 7);
+        const m1 = shiftMonth(curM, -1), m2 = shiftMonth(curM, -2), m3 = shiftMonth(curM, -3);
+        function getPastAmt(ym) {
+          if (!existing || !existing.pastDueMonths) return 0;
+          const f = existing.pastDueMonths.find(function (x) { return x.month === ym; });
+          return f ? f.amount : 0;
+        }
+
+        openModal(existing ? 'Edit Customer' : 'Add New Customer',
+          '<form id="customerForm">' +
+            '<div class="form-group"><label class="form-label" for="cName">Customer Name</label><input type="text" id="cName" class="form-control" value="' + escapeHtml(existing ? existing.name : '') + '" placeholder="e.g. Tiwari Ji" required /></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="cPhone">WhatsApp Phone</label><input type="tel" id="cPhone" class="form-control" value="' + escapeHtml(existing ? existing.phone : '') + '" placeholder="10-digit number" /></div>' +
+              '<div class="form-group"><label class="form-label" for="cRoute">Route / Shift</label><select id="cRoute" class="form-control">' + routeOpts + '</select></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="cMilkProd">Default Milk</label><select id="cMilkProd" class="form-control">' + milkOptions + '</select></div>' +
+              '<div class="form-group"><label class="form-label" for="cDefaultQty">Daily Qty (L)</label><input type="number" id="cDefaultQty" class="form-control" value="' + (existing ? existing.defaultQty : 1) + '" min="0.25" step="0.25" required /></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="cOrder">Route Sequence #</label><input type="number" id="cOrder" class="form-control" value="' + (existing ? existing.routeOrder : state.customers.length + 1) + '" min="1" /></div>' +
+              '<div class="form-group"><label class="form-label" for="cCycle">Billing Cycle</label><select id="cCycle" class="form-control"><option value="Monthly"' + (existing && existing.billingCycle === 'Monthly' ? ' selected' : '') + '>Monthly</option><option value="15-Day"' + (existing && existing.billingCycle === '15-Day' ? ' selected' : '') + '>15-Day</option></select></div>' +
+            '</div>' +
+            '<div style="background:var(--bg); border-radius:12px; padding:10px; margin-bottom:12px;">' +
+              '<div class="form-label" style="color:var(--text);">Multi-Month Previous Pending Dues (Optional)</div>' +
+              '<div class="form-row">' +
+                '<div class="form-group" style="margin-bottom:6px;"><label class="form-label" for="dueM1">' + formatMonthLabel(m1) + ' (1M Ago ₹)</label><input type="number" id="dueM1" class="form-control" value="' + getPastAmt(m1) + '" min="0" /></div>' +
+                '<div class="form-group" style="margin-bottom:6px;"><label class="form-label" for="dueM2">' + formatMonthLabel(m2) + ' (2M Ago ₹)</label><input type="number" id="dueM2" class="form-control" value="' + getPastAmt(m2) + '" min="0" /></div>' +
+              '</div>' +
+              '<div class="form-group" style="margin-bottom:0;"><label class="form-label" for="dueM3">' + formatMonthLabel(m3) + ' or Older (3M+ Ago ₹)</label><input type="number" id="dueM3" class="form-control" value="' + getPastAmt(m3) + '" min="0" /></div>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px;">' +
+              (existing ? '<button type="button" class="btn btn-danger-soft" id="delCustBtn">Delete</button>' : '') +
+              '<button type="submit" class="btn btn-primary" style="flex:1;">' + (existing ? 'Update Customer' : 'Save Customer') + '</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('customerForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const pastDueMonths = [];
+          const v1 = parseFloat(document.getElementById('dueM1').value) || 0;
+          const v2 = parseFloat(document.getElementById('dueM2').value) || 0;
+          const v3 = parseFloat(document.getElementById('dueM3').value) || 0;
+          if (v3 > 0) pastDueMonths.push({ month: m3, amount: v3 });
+          if (v2 > 0) pastDueMonths.push({ month: m2, amount: v2 });
+          if (v1 > 0) pastDueMonths.push({ month: m1, amount: v1 });
+
+          const data = {
+            name: document.getElementById('cName').value.trim(),
+            phone: document.getElementById('cPhone').value.trim(),
+            route: document.getElementById('cRoute').value,
+            routeOrder: parseInt(document.getElementById('cOrder').value, 10) || 1,
+            milkProductId: document.getElementById('cMilkProd').value,
+            defaultQty: parseFloat(document.getElementById('cDefaultQty').value) || 1,
+            billingCycle: document.getElementById('cCycle').value,
+            openingBalance: 0,
+            pastDueMonths: pastDueMonths,
+            active: existing ? existing.active !== false : true
+          };
+          if (!data.name) return;
+          if (existing) { Object.assign(existing, data); showToast('Updated ' + data.name); }
+          else { state.customers.push(Object.assign({ id: uid('c') }, data)); showToast('Added ' + data.name); }
+          saveState(); closeModal(); renderAll();
+        });
+
+        const delBtn = document.getElementById('delCustBtn');
+        if (delBtn && existing) {
+          delBtn.addEventListener('click', function () {
+            state.customers = state.customers.filter(function (c) { return c.id !== existing.id; });
+            saveState(); closeModal(); renderAll();
+            showToast('Removed ' + existing.name);
+          });
+        }
+      }
+
+      function openAddPersonModal() {
+        openModal('Add Staff or Supplier',
+          '<form id="personForm">' +
+            '<div class="form-group"><label class="form-label" for="stName">Name</label><input type="text" id="stName" class="form-control" placeholder="e.g. Suresh Delivery Boy / Kisan Farm" required /></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="stRole">Role</label><select id="stRole" class="form-control"><option value="Delivery Boy">Delivery Boy</option><option value="Milk Supplier">Milk Supplier</option><option value="Dairy Helper">Dairy Helper</option><option value="Partner">Partner</option></select></div>' +
+              '<div class="form-group"><label class="form-label" for="stPhone">Phone</label><input type="tel" id="stPhone" class="form-control" placeholder="10-digit phone" /></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="stRoute">Assigned Route</label><input type="text" id="stRoute" class="form-control" placeholder="e.g. Morning" /></div>' +
+              '<div class="form-group"><label class="form-label" for="stSalary">Monthly Salary (₹, opt)</label><input type="number" id="stSalary" class="form-control" value="0" min="0" /></div>' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary btn-block">Save Person</button>' +
+          '</form>'
+        );
+
+        document.getElementById('personForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const name = document.getElementById('stName').value.trim();
+          if (!name) return;
+          state.staff = state.staff || [];
+          state.staff.push({
+            id: uid('s'),
+            name: name,
+            role: document.getElementById('stRole').value,
+            phone: document.getElementById('stPhone').value.trim(),
+            route: document.getElementById('stRoute').value.trim(),
+            monthlyPay: parseFloat(document.getElementById('stSalary').value) || 0
+          });
+          saveState(); closeModal(); renderAll();
+          showToast('Added ' + name);
+        });
+      }
+
+      function openExpenseModal(prefillNote, prefillCat) {
+        const cats = state.settings.expenseCategories || ['Raw Milk Purchase', 'Delivery Salary / Fuel'];
+        const catOpts = cats.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '"' + (prefillCat === c ? ' selected' : '') + '>' + escapeHtml(c) + '</option>';
+        }).join('');
+
+        openModal('Record Money Out (Expense)',
+          '<form id="expenseForm">' +
+            '<div class="form-group"><label class="form-label" for="expCat">Category</label><select id="expCat" class="form-control">' + catOpts + '</select></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="expAmount">Amount (₹)</label><input type="number" id="expAmount" class="form-control" min="1" placeholder="e.g. 500" required /></div>' +
+              '<div class="form-group"><label class="form-label" for="expDate">Date</label><input type="date" id="expDate" class="form-control" value="' + getTodayISO() + '" required /></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label" for="expNote">Note</label><input type="text" id="expNote" class="form-control" value="' + escapeHtml(prefillNote || '') + '" placeholder="e.g. Petrol / Salary / Raw milk" /></div>' +
+            '<button type="submit" class="btn btn-primary btn-block">Save Money Out</button>' +
+          '</form>'
+        );
+
+        document.getElementById('expenseForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const amt = parseFloat(document.getElementById('expAmount').value);
+          if (!amt || amt <= 0) return;
+          state.expenses.push({ id: uid('exp'), date: document.getElementById('expDate').value || getTodayISO(), category: document.getElementById('expCat').value, amount: amt, note: document.getElementById('expNote').value.trim() });
+          saveState(); closeModal(); renderAll();
+          showToast('Logged Money Out ' + formatINR(amt));
+        });
+      }
+
+      function openCatalogModal() {
+        const listHtml = state.products.map(function (p) {
+          return (
+            '<div class="list-item">' +
+              '<div><div style="font-size:13.5px; font-weight:700;">' + escapeHtml(p.name) + ' (' + escapeHtml(p.unit) + ')</div>' +
+              '<div style="font-size:11.5px; color:var(--text-muted);">Sell: <strong>' + formatINR(p.sellPrice) + '</strong> • Cost: ' + formatINR(p.costPrice) + ' • Margin: <span class="green" style="font-weight:700;">' + formatINR(p.sellPrice - p.costPrice) + '</span></div></div>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-edit-prod="' + p.id + '">Edit</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        openModal('Product & Cost Sheet',
+          '<p style="font-size:12px; color:var(--text-muted); margin-top:0;">Rate updates apply to new logs only; old bills stay locked.</p>' +
+          '<div style="margin-bottom:12px;">' + listHtml + '</div>' +
+          '<form id="prodForm" style="border-top:1px solid var(--border); padding-top:10px;">' +
+            '<input type="hidden" id="pId" value="" />' +
+            '<div class="form-label" id="prodFormHeading">Add New Product</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="pName">Product</label><input type="text" id="pName" class="form-control" placeholder="e.g. Lassi" required /></div>' +
+              '<div class="form-group"><label class="form-label" for="pUnit">Unit</label><input type="text" id="pUnit" class="form-control" placeholder="L / 250g" required /></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="pSell">Sell (₹)</label><input type="number" id="pSell" class="form-control" min="1" required /></div>' +
+              '<div class="form-group"><label class="form-label" for="pCost">Cost (₹)</label><input type="number" id="pCost" class="form-control" min="0" required /></div>' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary btn-block" id="prodSubmitBtn">Add Product</button>' +
+          '</form>'
+        );
+
+        document.getElementById('modalBody').querySelectorAll('[data-edit-prod]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = getProductById(btn.getAttribute('data-edit-prod'));
+            if (!p) return;
+            document.getElementById('pId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pUnit').value = p.unit;
+            document.getElementById('pSell').value = p.sellPrice;
+            document.getElementById('pCost').value = p.costPrice;
+            document.getElementById('prodFormHeading').textContent = 'Editing: ' + p.name;
+            document.getElementById('prodSubmitBtn').textContent = 'Update Product';
+          });
+        });
+
+        document.getElementById('prodForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const id = document.getElementById('pId').value;
+          const name = document.getElementById('pName').value.trim();
+          const unit = document.getElementById('pUnit').value.trim();
+          const sellPrice = parseFloat(document.getElementById('pSell').value) || 0;
+          const costPrice = parseFloat(document.getElementById('pCost').value) || 0;
+          if (!name || !unit) return;
+          if (id) {
+            const ex = state.products.find(function (p) { return p.id === id; });
+            if (ex) { ex.name = name; ex.unit = unit; ex.sellPrice = sellPrice; ex.costPrice = costPrice; }
+          } else {
+            state.products.push({ id: uid('p'), name: name, unit: unit, sellPrice: sellPrice, costPrice: costPrice, isMilk: unit.toLowerCase() === 'l' });
+          }
+          saveState(); renderAll(); openCatalogModal();
+          showToast('Saved ' + name);
+        });
+      }
+
+      function openSettingsModal() {
+        const swatches = Object.keys(THEMES).map(function (k) {
+          const sel = state.settings.theme === k ? ' selected' : '';
+          return '<button type="button" class="swatch-btn' + sel + '" data-theme="' + k + '" style="background:' + THEMES[k].primary + ';" title="' + THEMES[k].label + '"></button>';
+        }).join('');
+
+        openModal('Customize App & Offline Backup',
+          '<form id="settingsForm">' +
+            '<div class="form-group"><label class="form-label" for="sBizName">Dairy Business Name</label><input type="text" id="sBizName" class="form-control" value="' + escapeHtml(state.settings.businessName) + '" required /></div>' +
+            '<div class="form-group"><label class="form-label" for="sUpiId">UPI ID (on WhatsApp Bills)</label><input type="text" id="sUpiId" class="form-control" value="' + escapeHtml(state.settings.upiId) + '" placeholder="yourname@upi" /></div>' +
+            '<div class="form-group"><label class="form-label">App Theme Color</label><div class="swatch-row" id="themeSwatches">' + swatches + '</div></div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label class="form-label" for="sStep">Milk Stepper Size</label><select id="sStep" class="form-control">' +
+                '<option value="0.25"' + (state.settings.stepSize === 0.25 ? ' selected' : '') + '>0.25 L (250ml)</option>' +
+                '<option value="0.5"' + (state.settings.stepSize === 0.5 ? ' selected' : '') + '>0.5 L (500ml)</option>' +
+                '<option value="1"' + (state.settings.stepSize === 1 ? ' selected' : '') + '>1.0 L</option>' +
+              '</select></div>' +
+              '<div class="form-group"><label class="form-label" for="sCompact">Card Density</label><select id="sCompact" class="form-control">' +
+                '<option value="0"' + (!state.settings.compactCards ? ' selected' : '') + '>Comfort</option>' +
+                '<option value="1"' + (state.settings.compactCards ? ' selected' : '') + '>Compact (More on screen)</option>' +
+              '</select></div>' +
+            '</div>' +
+            '<div class="form-group"><label class="form-label" for="sRoutes">Custom Routes (comma-separated)</label><input type="text" id="sRoutes" class="form-control" value="' + escapeHtml((state.settings.routes || []).join(', ')) + '" placeholder="Morning, Evening, Sector 4" /></div>' +
+            '<div class="form-group"><label class="form-label" for="sExpCats">Custom Money-Out Categories (comma-separated)</label><input type="text" id="sExpCats" class="form-control" value="' + escapeHtml((state.settings.expenseCategories || []).join(', ')) + '" /></div>' +
+            '<button type="submit" class="btn btn-primary btn-block">Save Customizations</button>' +
+          '</form>' +
+          '<div style="border-top:1px solid var(--border); margin-top:14px; padding-top:12px;">' +
+            '<div class="form-label">Phone Storage Backup</div>' +
+            '<div style="display:flex; gap:8px; margin-bottom:8px;">' +
+              '<button type="button" class="btn btn-outline" id="exportJsonBtn" style="flex:1;">Export Backup</button>' +
+              '<button type="button" class="btn btn-outline" id="importJsonBtn" style="flex:1;">Import Backup</button>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px;">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn" style="flex:1;">Load Demo Data</button>' +
+              '<button type="button" class="btn btn-danger-soft btn-sm" id="clearAllBtn" style="flex:1;">Start Fresh (Empty)</button>' +
+            '</div>' +
+          '</div>'
+        );
+
+        let pickedTheme = state.settings.theme || 'emerald';
+        document.getElementById('themeSwatches').addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-theme]');
+          if (!btn) return;
+          pickedTheme = btn.getAttribute('data-theme');
+          document.querySelectorAll('#themeSwatches .swatch-btn').forEach(function (b) { b.classList.toggle('selected', b === btn); });
+          state.settings.theme = pickedTheme;
+          applyTheme();
+        });
+
+        document.getElementById('settingsForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          state.settings.businessName = document.getElementById('sBizName').value.trim() || 'DoodhKhata';
+          state.settings.upiId = document.getElementById('sUpiId').value.trim();
+          state.settings.theme = pickedTheme;
+          state.settings.stepSize = parseFloat(document.getElementById('sStep').value) || 0.5;
+          state.settings.compactCards = document.getElementById('sCompact').value === '1';
+          const rList = document.getElementById('sRoutes').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (rList.length) state.settings.routes = rList;
+          const eList = document.getElementById('sExpCats').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (eList.length) state.settings.expenseCategories = eList;
+          saveState(); closeModal(); renderAll();
+          showToast('Customizations saved!');
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', function () {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = 'doodh_khata_backup_' + getTodayISO() + '.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+          showToast('Backup downloaded');
+        });
+        document.getElementById('importJsonBtn').addEventListener('click', function () { document.getElementById('importFileInput').click(); });
+        document.getElementById('resetDemoBtn').addEventListener('click', function () { state = createSeedData(); saveState(); closeModal(); renderAll(); showToast('Demo data loaded'); });
+        document.getElementById('clearAllBtn').addEventListener('click', function () {
+          state.customers = []; state.dailyLogs = {}; state.payments = []; state.expenses = [];
+          saveState(); closeModal(); renderAll();
+          showToast('Cleared! Ready for your real customers.');
+        });
+      }
+
+      function openInstallHelpModal() {
+        openModal('Add App Icon to Mobile Home Screen',
+          '<div style="font-size:13.5px; line-height:1.55; color:var(--text);">' +
+            '<p style="margin-top:0;">This app is a single offline HTML file with a built-in app icon and full-screen mobile manifest:</p>' +
+            '<div style="background:var(--bg); padding:11px; border-radius:12px; margin-bottom:10px;">' +
+              '<strong>Android (Chrome):</strong><br/>1. Save <code>doodh_khata.html</code> on your phone and open it in Chrome.<br/>2. Tap the <strong>⋮ Menu</strong> (top-right) &rarr; <strong>Add to Home screen</strong>.<br/>3. A <strong>DoodhKhata</strong> icon appears on your home screen like a native app.' +
+            '</div>' +
+            '<div style="background:var(--bg); padding:11px; border-radius:12px;">' +
+              '<strong>iPhone (Safari):</strong><br/>1. Open the file in Safari.<br/>2. Tap the <strong>Share</strong> icon &rarr; <strong>Add to Home Screen</strong>.<br/>3. Toggle <strong>Widget</strong> in the header anytime for a 1-glance home dashboard.' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------- Voice & Hinglish Command Engine ---------- */
+      function findMatchingCustomers(lower) {
+        const matches = [];
+        state.customers.forEach(function (c) {
+          const full = c.name.toLowerCase();
+          const first = full.split(/\s+/)[0];
+          if (lower.includes(full) || (first.length >= 3 && lower.includes(first))) {
+            matches.push(c);
+          }
+        });
+        return matches;
+      }
+
+      function processAssistantQuery(rawText, fromVoice) {
+        const text = rawText.trim();
+        if (!text) return;
+        uiState.chatMessages.push({ role: 'user', text: text });
+
+        const lower = text.toLowerCase();
+        const dt = uiState.selectedDate || getTodayISO();
+        const autoApply = fromVoice && state.settings.autoApplyVoice !== false;
+
+        // 1. Money In vs Money Out / Profit
+        if (lower.includes('money in') || lower.includes('money out') || lower.includes('profit') || lower.includes('cash flow') || lower.includes('kamai')) {
+          const m = calcMonthMetrics(uiState.selectedMonth);
+          const reply = 'Finance (' + uiState.selectedMonth + '):\n• Money In: ' + formatINR(m.moneyIn) + '\n• Money Out: ' + formatINR(m.moneyOut) + '\n• Net Cash Flow: ' + formatINR(m.netCashFlow) + '\n• Billed Revenue: ' + formatINR(m.revenue) + '\n• Est. Net Profit: ' + formatINR(m.netProfit);
+          uiState.chatMessages.push({ role: 'bot', text: reply });
+          renderAssistantChat();
+          if (fromVoice) showToast('In: ' + formatINR(m.moneyIn) + ' | Out: ' + formatINR(m.moneyOut));
+          return;
+        }
+
+        // 2. Multi-Month Overdue Query
+        if (lower.includes('2 month') || lower.includes('3 month') || lower.includes('overdue') || lower.includes('udhaar') || lower.includes('baki') || lower.includes('pending')) {
+          const minM = lower.includes('3 month') ? 3 : (lower.includes('2 month') ? 2 : 0);
+          const dues = state.customers.map(function (c) {
+            return { name: c.name, l: calcCustomerLedger(c.id) };
+          }).filter(function (x) { return x.l.due > 0 && x.l.maxMonthsOverdue >= minM; })
+            .sort(function (a, b) { return b.l.due - a.l.due; });
+          const total = dues.reduce(function (s, x) { return s + x.l.due; }, 0);
+          const lines = dues.slice(0, 6).map(function (x) {
+            return '• ' + x.name + ': ' + formatINR(x.l.due) + (x.l.maxMonthsOverdue >= 1 ? ' (' + x.l.maxMonthsOverdue + 'M+)' : '');
+          }).join('\n');
+          uiState.chatMessages.push({
+            role: 'bot',
+            text: (minM ? minM + 'M+ Overdue Total: ' : 'Total Pending Udhaar: ') + formatINR(total) + (lines ? '\n\n' + lines : '\nNone!')
+          });
+          renderAssistantChat();
+          return;
+        }
+
+        // 3. Today's Milk
+        if ((lower.includes('aaj') || lower.includes('today')) && (lower.includes('kitna') || lower.includes('total')) && (lower.includes('doodh') || lower.includes('milk'))) {
+          let litres = 0, rev = 0;
+          state.customers.forEach(function (c) {
+            if (c.active === false) return;
+            const t = calcEntryTotals(getLogEntry(dt, c));
+            litres += t.milkLitres; rev += t.revenue;
+          });
+          uiState.chatMessages.push({ role: 'bot', text: 'Date ' + dt + ':\n• Milk: ' + litres.toFixed(1).replace(/\.0$/, '') + ' L\n• Total Billed: ' + formatINR(rev) });
+          renderAssistantChat();
+          return;
+        }
+
+        // 4. Customer Commands (Supports Multiple Customers in One Sentence!)
+        const matched = findMatchingCustomers(lower);
+        if (matched.length > 0) {
+          // 4a. Absent (e.g. "Sharma absent and Gupta absent")
+          if (lower.includes('absent') || lower.includes('chutti') || lower.includes('nahi') || lower.includes('band') || lower.includes('no milk')) {
+            const names = matched.map(function (c) { return c.name; }).join(', ');
+            const act = { type: 'multi_absent', customerIds: matched.map(function (c) { return c.id; }), names: names, date: dt };
+            if (autoApply) {
+              applyActionDirect(act);
+              uiState.chatMessages.push({ role: 'bot', text: 'Marked Absent (' + dt + '): ' + names, action: Object.assign({ done: true }, act) });
+              renderAll();
+              showToast('Voice: Marked ' + names + ' Absent', true);
+            } else {
+              uiState.chatMessages.push({ role: 'bot', text: 'Mark ' + names + ' as Absent (0L) for ' + dt + '?', action: act });
+              renderAssistantChat();
+            }
+            return;
+          }
+
+          // 4b. Present
+          if (lower.includes('present') || lower.includes('hazir') || lower.includes('delivered')) {
+            const names = matched.map(function (c) { return c.name; }).join(', ');
+            const act = { type: 'multi_present', customerIds: matched.map(function (c) { return c.id; }), names: names, date: dt };
+            if (autoApply) {
+              applyActionDirect(act);
+              uiState.chatMessages.push({ role: 'bot', text: 'Marked Present (' + dt + '): ' + names, action: Object.assign({ done: true }, act) });
+              renderAll();
+              showToast('Voice: Marked ' + names + ' Present', true);
+            } else {
+              uiState.chatMessages.push({ role: 'bot', text: 'Mark ' + names + ' as Present for ' + dt + '?', action: act });
+              renderAssistantChat();
+            }
+            return;
+          }
+
+          const cust = matched[0];
+          // 4c. Payment
+          if (lower.includes('paid') || lower.includes('pay') || lower.includes('jama') || (lower.includes('diya') && (lower.includes('upi') || lower.includes('cash') || lower.includes('rs') || lower.includes('₹')))) {
+            const numMatch = lower.match(/(\d+(\.\d+)?)/);
+            if (numMatch) {
+              const amt = parseFloat(numMatch[1]);
+              const mode = lower.includes('cash') ? 'Cash' : (lower.includes('bank') ? 'Bank' : 'UPI');
+              const act = { type: 'payment', customerId: cust.id, customerName: cust.name, amount: amt, mode: mode, date: getTodayISO() };
+              uiState.chatMessages.push({ role: 'bot', text: 'Save payment ' + formatINR(amt) + ' (' + mode + ') from ' + cust.name + '?', action: act });
+              renderAssistantChat();
+              return;
+            }
+          }
+
+          // 4d. Extra Product (Paneer/Ghee/Curd)
+          const matchedProd = state.products.find(function (p) {
+            return !p.isMilk && (lower.includes(p.name.toLowerCase()) || lower.includes(p.name.toLowerCase().split(' ').pop()));
+          });
+          if (matchedProd) {
+            const qMatch = lower.match(/(\d+(\.\d+)?)/);
+            let qty = 1;
+            if (qMatch) {
+              const v = parseFloat(qMatch[1]);
+              if (v >= 250 && matchedProd.unit.includes('250g')) qty = v / 250;
+              else if (v >= 500 && matchedProd.unit.includes('500g')) qty = v / 500;
+              else if (v > 0 && v <= 20) qty = v;
+            }
+            const act = { type: 'extra_item', customerId: cust.id, customerName: cust.name, productId: matchedProd.id, qty: qty, date: dt };
+            uiState.chatMessages.push({ role: 'bot', text: 'Add ' + qty + '× ' + matchedProd.name + ' to ' + cust.name + ' (' + dt + ')?', action: act });
+            renderAssistantChat();
+            return;
+          }
+
+          // 4e. Extra or Set Milk Quantity
+          const mQty = lower.match(/(\d+(\.\d+)?)/);
+          if (mQty && (lower.includes('extra') || lower.includes('litre') || lower.includes('liter') || lower.includes('doodh') || lower.includes('milk') || lower.includes('l'))) {
+            const val = parseFloat(mQty[1]);
+            const isExtra = lower.includes('extra') || lower.includes('+');
+            const act = { type: isExtra ? 'extra_milk' : 'set_milk', customerId: cust.id, customerName: cust.name, qty: val, date: dt };
+            if (autoApply) {
+              applyActionDirect(act);
+              uiState.chatMessages.push({ role: 'bot', text: (isExtra ? 'Added +' : 'Set ') + val + 'L milk for ' + cust.name, action: Object.assign({ done: true }, act) });
+              renderAll();
+              showToast('Voice: ' + cust.name + ' ' + (isExtra ? '+' : '') + val + 'L', true);
+            } else {
+              uiState.chatMessages.push({ role: 'bot', text: (isExtra ? 'Add +' : 'Set ') + val + 'L milk for ' + cust.name + ' (' + dt + ')?', action: act });
+              renderAssistantChat();
+            }
+            return;
+          }
+        }
+
+        // 5. Expense / Money Out
+        if (lower.includes('expense') || lower.includes('kharcha') || lower.includes('fuel') || lower.includes('petrol') || lower.includes('salary') || lower.includes('money out')) {
+          const numMatch = lower.match(/(\d+(\.\d+)?)/);
+          if (numMatch) {
+            const amt = parseFloat(numMatch[1]);
+            let cat = 'Delivery Salary / Fuel';
+            if (lower.includes('pack') || lower.includes('bottle')) cat = 'Packaging / Bottles';
+            else if (lower.includes('feed') || lower.includes('chara')) cat = 'Cattle Feed / Dairy Ops';
+            else if (lower.includes('waste') || lower.includes('spoil')) cat = 'Wastage / Spoilage';
+            else if (lower.includes('raw') || lower.includes('mandi') || lower.includes('milk')) cat = 'Raw Milk Purchase';
+            uiState.chatMessages.push({ role: 'bot', text: 'Log Money Out ' + formatINR(amt) + ' under "' + cat + '"?', action: { type: 'expense', amount: amt, category: cat, note: text, date: getTodayISO() } });
+            renderAssistantChat();
+            return;
+          }
+        }
+
+        uiState.chatMessages.push({ role: 'bot', text: 'Try saying:\n• "Sharma absent" or "Sharma absent and Gupta absent"\n• "Sharma present"\n• "Verma 2 litre" or "Verma 1L extra"\n• "Patel paid 1000 UPI"\n• "Money in and money out"\n• "Who has 2 month due?"' });
+        renderAssistantChat();
+      }
+
+      function applyActionDirect(act) {
+        snapshotForUndo();
+        if (act.type === 'multi_absent') {
+          act.customerIds.forEach(function (cid) {
+            const c = state.customers.find(function (x) { return x.id === cid; });
+            if (c) { const e = getLogEntry(act.date, c); e.status = 'absent'; e.qty = 0; }
+          });
+        } else if (act.type === 'multi_present') {
+          act.customerIds.forEach(function (cid) {
+            const c = state.customers.find(function (x) { return x.id === cid; });
+            if (c) { const e = getLogEntry(act.date, c); e.status = 'present'; e.qty = Number(c.defaultQty) || 1; }
+          });
+        } else if (act.type === 'payment') {
+          state.payments.push({ id: uid('pay'), date: act.date, customerId: act.customerId, amount: act.amount, mode: act.mode, note: 'Voice/AI Assistant' });
+        } else if (act.type === 'extra_milk' || act.type === 'set_milk') {
+          const c = state.customers.find(function (x) { return x.id === act.customerId; });
+          if (c) {
+            const e = getLogEntry(act.date, c);
+            e.status = 'present';
+            e.qty = act.type === 'extra_milk' ? Math.round(((Number(e.qty) || 0) + act.qty) * 100) / 100 : act.qty;
+          }
+        } else if (act.type === 'extra_item') {
+          const c = state.customers.find(function (x) { return x.id === act.customerId; });
+          const p = getProductById(act.productId);
+          if (c && p) {
+            const e = getLogEntry(act.date, c);
+            e.extras = e.extras || [];
+            e.extras.push({ id: uid('ex'), productId: p.id, name: p.name, unit: p.unit, qty: act.qty, unitPrice: p.sellPrice, unitCost: p.costPrice });
+          }
+        } else if (act.type === 'expense') {
+          state.expenses.push({ id: uid('exp'), date: act.date, category: act.category, amount: act.amount, note: act.note });
+        }
+        saveState();
+      }
+
+      function renderAssistantChat() {
+        const box = document.getElementById('assistantChatBox');
+        box.innerHTML = uiState.chatMessages.map(function (m, idx) {
+          let actionHtml = '';
+          if (m.action) {
+            if (m.action.done) actionHtml = '<div class="confirm-card" style="color:var(--success); font-weight:700;">✓ Saved to Khata</div>';
+            else if (m.action.cancelled) actionHtml = '<div class="confirm-card" style="color:var(--text-muted);">Cancelled</div>';
+            else actionHtml = '<div class="confirm-card"><div class="confirm-card-actions"><button type="button" class="btn btn-primary btn-sm" data-confirm-msg="' + idx + '">Confirm &amp; Save</button><button type="button" class="btn btn-outline btn-sm" data-cancel-msg="' + idx + '">Cancel</button></div></div>';
+          }
+          return '<div class="msg ' + m.role + '">' + escapeHtml(m.text) + actionHtml + '</div>';
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      /* ---------- Global Voice Trigger ---------- */
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      function triggerVoiceCapture(buttonEl) {
+        if (!SpeechRec) {
+          // Graceful fallback modal for browsers without Web Speech API
+          openModal('Quick Voice / Text Command',
+            '<p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Your browser blocks live mic in preview—type a voice command below (on Chrome/Safari mobile, live mic activates automatically):</p>' +
+            '<form id="quickCmdForm">' +
+              '<div class="form-group"><input type="text" id="quickCmdInput" class="form-control" placeholder="e.g. Sharma absent and Gupta absent" required /></div>' +
+              '<button type="submit" class="btn btn-primary btn-block">Run Command</button>' +
+            '</form>'
+          );
+          document.getElementById('quickCmdForm').addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            const v = document.getElementById('quickCmdInput').value;
+            closeModal();
+            processAssistantQuery(v, true);
+          });
+          return;
+        }
+        const rec = new SpeechRec();
+        rec.lang = 'en-IN';
+        rec.interimResults = false;
+        if (buttonEl) buttonEl.classList.add('listening');
+        showToast('Listening... say "Sharma absent" or "Patel paid 1000"');
+        rec.onresult = function (e) {
+          const transcript = e.results[0][0].transcript;
+          processAssistantQuery(transcript, true);
+        };
+        rec.onerror = function () { showToast('Could not hear voice clearly'); };
+        rec.onend = function () { if (buttonEl) buttonEl.classList.remove('listening'); };
+        try { rec.start(); } catch (err) { if (buttonEl) buttonEl.classList.remove('listening'); }
+      }
+
+      /* ---------- Event Wiring ---------- */
+      document.querySelectorAll('.nav-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tab = btn.getAttribute('data-tab');
+          uiState.activeTab = tab;
+          document.querySelectorAll('.nav-item').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          document.querySelectorAll('.view-section').forEach(function (sec) { sec.classList.toggle('active', sec.id === 'view-' + tab); });
+          renderAll();
+        });
+      });
+
+      document.getElementById('toggleWidgetBtn').addEventListener('click', function () {
+        uiState.widgetOpen = !uiState.widgetOpen;
+        renderWidgetPanel();
+      });
+      document.getElementById('openInstallHelpBtn').addEventListener('click', openInstallHelpModal);
+      document.getElementById('widgetVoiceBtn').addEventListener('click', function () { triggerVoiceCapture(this); });
+      document.getElementById('globalVoiceFab').addEventListener('click', function () { triggerVoiceCapture(this); });
+      document.getElementById('voiceMicBtn').addEventListener('click', function () { triggerVoiceCapture(this); });
+
+      document.getElementById('openCatalogBtn').addEventListener('click', openCatalogModal);
+      document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', function (ev) { if (ev.target === this) closeModal(); });
+
+      // Daily Controls
+      document.getElementById('prevDateBtn').addEventListener('click', function () { uiState.selectedDate = shiftDate(uiState.selectedDate, -1); renderAll(); });
+      document.getElementById('nextDateBtn').addEventListener('click', function () { uiState.selectedDate = shiftDate(uiState.selectedDate, 1); renderAll(); });
+      document.getElementById('jumpTodayBtn').addEventListener('click', function () { uiState.selectedDate = getTodayISO(); renderAll(); });
+      document.getElementById('dailyDateInput').addEventListener('change', function (ev) { if (ev.target.value) { uiState.selectedDate = ev.target.value; renderAll(); } });
+      document.getElementById('dailySearchInput').addEventListener('input', function (ev) { uiState.dailySearch = ev.target.value; renderDailyView(); });
+
+      document.getElementById('dailyRouteTabs').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-route]');
+        if (!btn) return;
+        uiState.dailyRoute = btn.getAttribute('data-route');
+        renderDailyView();
+      });
+
+      document.getElementById('dailyFilterTabs').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-filter]');
+        if (!btn) return;
+        uiState.dailyFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#dailyFilterTabs [data-filter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderDailyView();
+      });
+
+      function markAllPresentForDate(dt) {
+        snapshotForUndo();
+        state.customers.forEach(function (c) {
+          if (c.active === false) return;
+          if (uiState.dailyRoute !== 'All' && (c.route || 'Morning') !== uiState.dailyRoute) return;
+          const e = getLogEntry(dt, c);
+          e.status = 'present';
+          if (!e.qty || e.qty <= 0) e.qty = Number(c.defaultQty) || 1;
+        });
+        saveState(); renderAll();
+        showToast('Marked all active customers Present', true);
+      }
+
+      document.getElementById('markAllPresentBtn').addEventListener('click', function () { markAllPresentForDate(uiState.selectedDate); });
+      document.getElementById('widgetMarkAllBtn').addEventListener('click', function () { markAllPresentForDate(getTodayISO()); });
+
+      document.getElementById('dailyCustomerList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const cid = btn.getAttribute('data-cid');
+        const cust = state.customers.find(function (c) { return c.id === cid; });
+        if (!cust) return;
+        const entry = getLogEntry(uiState.selectedDate, cust);
+        const step = Number(state.settings.stepSize) || 0.5;
+
+        if (action === 'toggle-status') {
+          snapshotForUndo();
+          if (entry.status === 'absent') { entry.status = 'present'; entry.qty = Number(cust.defaultQty) || 1; }
+          else { entry.status = 'absent'; entry.qty = 0; }
+          saveState(); renderAll();
+        } else if (action === 'qty-plus') {
+          entry.status = 'present';
+          entry.qty = Math.round(((Number(entry.qty) || 0) + step) * 100) / 100;
+          saveState(); renderAll();
+        } else if (action === 'qty-minus') {
+          const next = Math.round(((Number(entry.qty) || 0) - step) * 100) / 100;
+          if (next <= 0) { entry.status = 'absent'; entry.qty = 0; }
+          else { entry.status = 'present'; entry.qty = next; }
+          saveState(); renderAll();
+        } else if (action === 'open-extra') {
+          openExtraModal(cid);
+        }
+      });
+
+      document.getElementById('dailyAddCustBtn').addEventListener('click', function () { openCustomerModal(null); });
+      document.getElementById('khataAddCustBtn').addEventListener('click', function () { openCustomerModal(null); });
+      document.getElementById('addPersonBtn').addEventListener('click', openAddPersonModal);
+
+      // People Subtabs
+      document.querySelectorAll('[data-people-sub]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sub = btn.getAttribute('data-people-sub');
+          uiState.peopleSubTab = sub;
+          document.querySelectorAll('[data-people-sub]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          document.getElementById('subview-customers').style.display = sub === 'customers' ? 'block' : 'none';
+          document.getElementById('subview-staff').style.display = sub === 'staff' ? 'block' : 'none';
+        });
+      });
+
+      document.getElementById('staffPeopleList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-saction]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-saction');
+        const sid = btn.getAttribute('data-sid');
+        const person = (state.staff || []).find(function (s) { return s.id === sid; });
+        if (!person) return;
+        if (act === 'payout') {
+          const defaultCat = person.role === 'Milk Supplier' ? 'Raw Milk Purchase' : 'Delivery Salary / Fuel';
+          openExpenseModal('Payout to ' + person.name, defaultCat);
+        } else if (act === 'del') {
+          state.staff = state.staff.filter(function (s) { return s.id !== sid; });
+          saveState(); renderAll();
+          showToast('Removed ' + person.name);
+        }
+      });
+
+      // Khata Controls
+      document.getElementById('khataSearchInput').addEventListener('input', function (ev) { uiState.khataSearch = ev.target.value; renderKhataView(); });
+      document.getElementById('khataFilterTabs').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-kfilter]');
+        if (!btn) return;
+        uiState.khataFilter = btn.getAttribute('data-kfilter');
+        document.querySelectorAll('#khataFilterTabs .pill-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderKhataView();
+      });
+      document.getElementById('khataCustomerList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-kaction]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-kaction');
+        const cid = btn.getAttribute('data-cid');
+        if (act === 'pay') openPaymentModal(cid);
+        else if (act === 'bill') openWhatsAppBillModal(cid);
+        else if (act === 'edit') openCustomerModal(cid);
+      });
+
+      // Finance Dashboard Controls
+      document.getElementById('dashMonthInput').addEventListener('change', function (ev) { if (ev.target.value) { uiState.selectedMonth = ev.target.value; renderDashboardView(); } });
+      document.getElementById('openExpenseModalBtn').addEventListener('click', function () { openExpenseModal('', ''); });
+      document.getElementById('chartRangeBtns').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-days]');
+        if (!btn) return;
+        uiState.chartDays = parseInt(btn.getAttribute('data-days'), 10) || 7;
+        document.querySelectorAll('#chartRangeBtns .pill-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderDashboardView();
+      });
+      document.getElementById('cashbookFilterBtns').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-cb]');
+        if (!btn) return;
+        uiState.cashbookFilter = btn.getAttribute('data-cb');
+        document.querySelectorAll('#cashbookFilterBtns .pill-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderDashboardView();
+      });
+      document.getElementById('cashbookList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-del-exp]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-del-exp');
+        state.expenses = state.expenses.filter(function (e) { return e.id !== id; });
+        saveState(); renderAll();
+        showToast('Deleted expense entry');
+      });
+      document.getElementById('overdueList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-dash-bill]');
+        if (!btn) return;
+        openWhatsAppBillModal(btn.getAttribute('data-dash-bill'));
+      });
+
+      // Assistant Controls
+      document.getElementById('autoApplyVoiceToggle').addEventListener('change', function (ev) {
+        state.settings.autoApplyVoice = ev.target.checked;
+        saveState();
+        showToast(ev.target.checked ? 'Hands-free voice auto-apply ON' : 'Voice will ask confirmation first');
+      });
+      document.getElementById('assistantSendBtn').addEventListener('click', function () {
+        const inp = document.getElementById('assistantInput');
+        processAssistantQuery(inp.value, false);
+        inp.value = '';
+      });
+      document.getElementById('assistantInput').addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); processAssistantQuery(ev.target.value, false); ev.target.value = ''; }
+      });
+      document.getElementById('assistantChips').addEventListener('click', function (ev) {
+        const chip = ev.target.closest('[data-cmd]');
+        if (!chip) return;
+        processAssistantQuery(chip.getAttribute('data-cmd'), false);
+      });
+      document.getElementById('assistantChatBox').addEventListener('click', function (ev) {
+        const confirmBtn = ev.target.closest('[data-confirm-msg]');
+        if (confirmBtn) {
+          const idx = parseInt(confirmBtn.getAttribute('data-confirm-msg'), 10);
+          const msg = uiState.chatMessages[idx];
+          if (msg && msg.action && !msg.action.done) {
+            applyActionDirect(msg.action);
+            msg.action.done = true;
+            renderAll();
+            showToast('Saved to Khata', true);
+          }
+          return;
+        }
+        const cancelBtn = ev.target.closest('[data-cancel-msg]');
+        if (cancelBtn) {
+          const idx = parseInt(cancelBtn.getAttribute('data-cancel-msg'), 10);
+          if (uiState.chatMessages[idx] && uiState.chatMessages[idx].action) {
+            uiState.chatMessages[idx].action.cancelled = true;
+            renderAssistantChat();
+          }
+        }
+      });
+
+      // Import JSON Backup
+      document.getElementById('importFileInput').addEventListener('change', function (ev) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed || !Array.isArray(parsed.customers) || !Array.isArray(parsed.products)) {
+              showToast('Invalid backup file'); return;
+            }
+            state = parsed; saveState(); closeModal(); renderAll();
+            showToast('Backup restored!');
+          } catch (err) { showToast('Could not read backup file'); }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
+      });
+
+
+      /* ---------- Native Android Widget Two-Way Sync Bridge ---------- */
+      function syncToAndroidWidget() {
+        if (!window.AndroidBridge || typeof window.AndroidBridge.syncWidgetData !== 'function') return;
+        try {
+          const today = getTodayISO();
+          let litres = 0, present = 0, active = 0;
+          state.customers.forEach(function (c) {
+            if (c.active === false) return;
+            active++;
+            const e = getLogEntry(today, c);
+            if (e.status !== 'absent') { present++; litres += (Number(e.qty) || 0); }
+          });
+          let cashToday = 0;
+          state.payments.forEach(function (p) { if (p.date === today) cashToday += (Number(p.amount) || 0); });
+          let totalDue = 0;
+          state.customers.forEach(function (c) { const d = calcCustomerLedger(c.id).due; if (d > 0) totalDue += d; });
+          const m = calcMonthMetrics(today.slice(0, 7));
+          const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          window.AndroidBridge.syncWidgetData(JSON.stringify({
+            businessName: state.settings.businessName || 'DoodhKhata',
+            todayDate: today,
+            todayMilk: litres.toFixed(1).replace(/\.0$/, '') + ' L',
+            presentCount: present,
+            activeCount: active,
+            cashInToday: formatINR(cashToday),
+            totalUdhaar: formatINR(totalDue),
+            monthIn: formatINR(m.moneyIn),
+            monthOut: formatINR(m.moneyOut),
+            updatedTime: nowStr
+          }));
+        } catch (err) {}
+      }
+
+      window.doodhKhataWidgetAction = function (action) {
+        if (action === 'MARK_ALL_PRESENT') {
+          markAllPresentForDate(getTodayISO());
+        } else if (action === 'VOICE') {
+          triggerVoiceCapture(document.getElementById('globalVoiceFab'));
+        } else if (action === 'OPEN_FINANCE') {
+          const b = document.querySelector('.nav-item[data-tab="dashboard"]');
+          if (b) b.click();
+        } else if (action === 'OPEN_KHATA') {
+          const b = document.querySelector('.nav-item[data-tab="khata"]');
+          if (b) b.click();
+        } else if (action === 'OPEN_DAILY') {
+          const b = document.querySelector('.nav-item[data-tab="daily"]');
+          if (b) b.click();
+        }
+      };
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
